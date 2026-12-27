@@ -79,3 +79,16 @@ test('Home fills the screen with the name, line, menu and logos from top to bott
   expect(Math.abs(above - below)).toBeLessThan(40);
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(height);
 });
+
+test('Home does not shift while the line types, even on a narrow phone', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.clock.install();
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const name = page.getByRole('heading', { name: 'Shehabeldin Mohamed' });
+  const { y } = await name.boundingBox();
+  for (let step = 0; step < 40; step += 1) {
+    await page.clock.runFor(400);
+    expect((await name.boundingBox()).y).toBe(y);
+  }
+});

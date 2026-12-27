@@ -49,7 +49,7 @@ a {
  * The URL fragment picks the Section: the browser marks the matching element as
  * :target. With no match, Home shows. The rules below lay out Home, where the
  * name, animated line, menu and logos form one centred column. Rules starting
- * with body:has(.section:target) then rearrange the page for other Sections.
+ * with body:has(.inner-section:target) then rearrange the page for other Sections.
  */
 body {
   display: flex;
@@ -69,17 +69,17 @@ main,
   display: contents;
 }
 
-.section {
+.inner-section {
   display: none;
   /* Larger than the header, so opening a Section starts at the top of the page. */
   scroll-margin-top: 100vh;
 }
 
-.section:target {
+.inner-section:target {
   display: block;
 }
 
-.section h2 {
+.inner-section h2 {
   font-size: clamp(2.25rem, 5vw, 3.5rem);
   font-weight: 700;
   line-height: 1.1;
@@ -186,21 +186,21 @@ main,
   height: 1.375rem;
 }
 
-body:has(.section:target) {
+body:has(.inner-section:target) {
   display: block;
   padding-block: 1.5rem 4rem;
 }
 
-body:has(.section:target) #home {
+body:has(.inner-section:target) #home {
   display: none;
 }
 
-body:has(.section:target) main {
+body:has(.inner-section:target) main {
   display: block;
   margin-top: clamp(3rem, 10vh, 6rem);
 }
 
-body:has(.section:target) .site-header {
+body:has(.inner-section:target) .site-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -208,18 +208,18 @@ body:has(.section:target) .site-header {
   gap: 0.25rem 1.5rem;
 }
 
-body:has(.section:target) .name {
+body:has(.inner-section:target) .name {
   margin-left: 0;
   font-size: 1.375rem;
   letter-spacing: -0.02em;
 }
 
-body:has(.section:target) .menu {
+body:has(.inner-section:target) .menu {
   margin-top: 0;
   font-size: 1rem;
 }
 
-body:has(.section:target) .menu ul {
+body:has(.inner-section:target) .menu ul {
   gap: 0 clamp(1rem, 1.6vw, 1.25rem);
 }
 
@@ -229,22 +229,28 @@ body:has(.section:target) .menu ul {
   }
 }
 
-@media (max-width: 47.99rem) {
+/* Phones: narrow screens, and touch screens too short to be a tablet. */
+@media (max-width: 47.99rem), (max-height: 30rem) and (pointer: coarse) {
   .name {
     font-size: min(13vw, 4rem);
   }
 
+  /* Small enough for the longest phrase to stay on one line at 320px. */
+  .tagline {
+    font-size: clamp(1rem, 5.5vw, 1.25rem);
+  }
+
   /* Taking only the space left over keeps the button beside the name. */
-  body:has(.section:target) .name {
+  body:has(.inner-section:target) .name {
     flex: 1 1 0;
   }
 
-  body:has(.section:target) .menu-button {
+  body:has(.inner-section:target) .menu-button {
     display: block;
     order: 2;
   }
 
-  body:has(.section:target) .menu {
+  body:has(.inner-section:target) .menu {
     display: none;
     flex-basis: 100%;
     margin-top: 0.75rem;
@@ -253,22 +259,22 @@ body:has(.section:target) .menu ul {
     font-size: 1.25rem;
   }
 
-  body:has(.section:target) .menu-button[aria-expanded="true"] + .menu {
+  body:has(.inner-section:target) .menu-button[aria-expanded="true"] + .menu {
     display: block;
   }
 
-  body:has(.section:target) .menu ul {
+  body:has(.inner-section:target) .menu ul {
     display: block;
   }
 }
 
 /* Without JavaScript the menu button cannot work, so the menu stays open. */
-@media (max-width: 47.99rem) and (scripting: none) {
-  body:has(.section:target) .menu-button {
+@media (scripting: none) {
+  body:has(.inner-section:target) .menu-button {
     display: none;
   }
 
-  body:has(.section:target) .menu {
+  body:has(.inner-section:target) .menu {
     display: block;
   }
 }

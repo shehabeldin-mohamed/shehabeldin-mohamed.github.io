@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { NAMES, menu, menuButton, linkTo, choose, expectOnly } from './sections.js';
+import { SECTION_NAMES, menu, openMenu, linkTo, choose, expectOnly } from './sections.js';
 
 test('the menu lists the nine Sections in order', async ({ page }) => {
   await page.goto('/');
-  await expect(menu(page).getByRole('link')).toHaveText(NAMES);
+  await expect(menu(page).getByRole('link')).toHaveText(SECTION_NAMES);
 });
 
-for (const name of NAMES) {
+for (const name of SECTION_NAMES) {
   test(`${name} opens from the menu, alone`, async ({ page }) => {
     await page.goto(name === 'Home' ? linkTo('About') : '/');
     await choose(page, name);
@@ -17,7 +17,7 @@ for (const name of NAMES) {
   test(`${name} opens from its own link and is highlighted in the menu`, async ({ page }) => {
     await page.goto(linkTo(name));
     await expectOnly(page, name);
-    if (await menuButton(page).isVisible()) await menuButton(page).click();
+    await openMenu(page);
     await expect(menu(page).locator('[aria-current]')).toHaveText([name]);
   });
 }

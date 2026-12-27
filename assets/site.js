@@ -1,6 +1,10 @@
 const menu = document.querySelector('.menu');
 const menuButton = document.querySelector('.menu-button');
 
+function isMenuOpen() {
+  return menuButton.getAttribute('aria-expanded') === 'true';
+}
+
 function setMenuOpen(open) {
   menuButton.setAttribute('aria-expanded', String(open));
 }
@@ -8,7 +12,7 @@ function setMenuOpen(open) {
 function highlightCurrentSection() {
   // Read from the URL: on load, :target may not match until after this script runs.
   const section = document.getElementById(location.hash.slice(1));
-  const current = section?.matches('.section') ? section.id : 'home';
+  const current = section?.matches('.inner-section') ? section.id : 'home';
   for (const link of menu.querySelectorAll('a')) {
     if (link.hash === `#${current}`) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -16,7 +20,7 @@ function highlightCurrentSection() {
 }
 
 menuButton.addEventListener('click', () => {
-  setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+  setMenuOpen(!isMenuOpen());
 });
 
 menu.addEventListener('click', (event) => {
@@ -24,7 +28,7 @@ menu.addEventListener('click', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || menuButton.getAttribute('aria-expanded') !== 'true') return;
+  if (event.key !== 'Escape' || !isMenuOpen()) return;
   setMenuOpen(false);
   menuButton.focus();
 });

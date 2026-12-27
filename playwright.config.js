@@ -1,12 +1,14 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const baseURL = 'http://localhost:4173';
+
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
-  use: { baseURL: 'http://localhost:4173' },
+  use: { baseURL },
   webServer: {
     command: 'node tests/serve.js',
-    url: 'http://localhost:4173',
+    url: baseURL,
     reuseExistingServer: true,
   },
   projects: [

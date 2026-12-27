@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { NAMES, menu, menuButton, linkTo, expectOnly } from './sections.js';
+import { SECTION_NAMES, menu, menuButton, openMenu, linkTo, expectOnly } from './sections.js';
 
-for (const name of NAMES) {
+for (const name of SECTION_NAMES) {
   test(`${name} does not scroll sideways`, async ({ page }) => {
     for (const width of [page.viewportSize().width, 320]) {
       await page.setViewportSize({ width, height: 700 });
@@ -19,7 +19,7 @@ for (const name of NAMES) {
 test('on Home the whole menu is on screen, without a button', async ({ page }) => {
   await page.goto('/');
   await expect(menuButton(page)).toBeHidden();
-  for (const name of NAMES) {
+  for (const name of SECTION_NAMES) {
     await expect(menu(page).getByRole('link', { name, exact: true })).toBeInViewport({ ratio: 1 });
   }
 });
@@ -28,6 +28,14 @@ test('in a Section, only phones put the menu behind a button', async ({ page, is
   await page.goto(linkTo('About'));
   await expect(menuButton(page)).toBeVisible({ visible: isMobile });
   await expect(menu(page)).toBeVisible({ visible: !isMobile });
+});
+
+test('a phone held sideways still gets the menu button', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phones only');
+  await page.setViewportSize({ width: 915, height: 412 });
+  await page.goto(linkTo('About'));
+  await expect(menuButton(page)).toBeVisible();
+  await expect(menu(page)).toBeHidden();
 });
 
 test('the phone menu opens, closes, and closes after a choice', async ({ page, isMobile }) => {
@@ -63,7 +71,7 @@ for (const name of ['Home', 'About']) {
   test(`every control on ${name} is reachable by keyboard with a visible focus style`, async ({ page }) => {
     await page.goto(linkTo('Home'));
     await page.goto(linkTo(name));
-    if (await menuButton(page).isVisible()) await menuButton(page).click();
+    await openMenu(page);
     const controls = page.locator('a:visible, button:visible');
     const total = await controls.count();
     expect(total).toBeGreaterThan(9);
