@@ -1,0 +1,274 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* Every colour is defined here, so a theme only has to replace these values. */
+:root {
+  color-scheme: dark;
+  --background: #0a0c0b;
+  --text: #eceee9;
+  --text-muted: #a3aba5;
+  --line: #333a35;
+  --accent: #4cc38a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/*
+ * The URL fragment picks the Section: the browser marks the matching element as
+ * :target. With no match, Home shows. The rules below lay out Home, where the
+ * name, animated line, menu and logos form one centred column. Rules starting
+ * with body:has(.section:target) then rearrange the page for other Sections.
+ */
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 2rem clamp(1.5rem, 8vw, 9rem);
+  background: var(--background);
+  color: var(--text);
+  font: 400 1.125rem/1.6 "Schibsted Grotesk", system-ui, sans-serif;
+}
+
+.site-header,
+main,
+#home {
+  display: contents;
+}
+
+.section {
+  display: none;
+  /* Larger than the header, so opening a Section starts at the top of the page. */
+  scroll-margin-top: 100vh;
+}
+
+.section:target {
+  display: block;
+}
+
+.section h2 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.name {
+  order: 1;
+  margin-left: -0.04em;
+  font-size: clamp(2.5rem, 8vw, 8rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.menu {
+  order: 3;
+  margin-top: clamp(2.5rem, 7vh, 4.5rem);
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(1.25rem, 2.4vw, 2.25rem);
+}
+
+.menu a {
+  display: block;
+  padding: 0.5rem 0;
+  color: var(--text-muted);
+  text-underline-offset: 0.45em;
+  text-decoration-thickness: 2px;
+}
+
+.menu a:hover {
+  color: var(--text);
+}
+
+.menu a[aria-current] {
+  color: var(--accent);
+  text-decoration-line: underline;
+}
+
+.menu-button {
+  display: none;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tagline {
+  order: 2;
+  margin-top: clamp(1rem, 3vh, 1.75rem);
+  font-size: clamp(1.25rem, 2.6vw, 2.25rem);
+  line-height: 1.4;
+}
+
+.animated-line::after {
+  content: "";
+  display: inline-block;
+  width: 0.08em;
+  height: 1.05em;
+  margin-left: 0.12em;
+  background: var(--accent);
+  vertical-align: -0.16em;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.logos {
+  order: 4;
+  display: flex;
+  gap: 1rem;
+  margin-top: clamp(2rem, 6vh, 3.5rem);
+}
+
+.logos a {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.logos a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.logos svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+body:has(.section:target) {
+  display: block;
+  padding-block: 1.5rem 4rem;
+}
+
+body:has(.section:target) #home {
+  display: none;
+}
+
+body:has(.section:target) main {
+  display: block;
+  margin-top: clamp(3rem, 10vh, 6rem);
+}
+
+body:has(.section:target) .site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+}
+
+body:has(.section:target) .name {
+  margin-left: 0;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+
+body:has(.section:target) .menu {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+body:has(.section:target) .menu ul {
+  gap: 0 clamp(1rem, 1.6vw, 1.25rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-line::after {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .name {
+    font-size: min(13vw, 4rem);
+  }
+
+  /* Taking only the space left over keeps the button beside the name. */
+  body:has(.section:target) .name {
+    flex: 1 1 0;
+  }
+
+  body:has(.section:target) .menu-button {
+    display: block;
+    order: 2;
+  }
+
+  body:has(.section:target) .menu {
+    display: none;
+    flex-basis: 100%;
+    margin-top: 0.75rem;
+    border-block: 1px solid var(--line);
+    padding-block: 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  body:has(.section:target) .menu-button[aria-expanded="true"] + .menu {
+    display: block;
+  }
+
+  body:has(.section:target) .menu ul {
+    display: block;
+  }
+}
+
+/* Without JavaScript the menu button cannot work, so the menu stays open. */
+@media (max-width: 47.99rem) and (scripting: none) {
+  body:has(.section:target) .menu-button {
+    display: none;
+  }
+
+  body:has(.section:target) .menu {
+    display: block;
+  }
+}
