@@ -16,18 +16,41 @@ for (const name of SECTION_NAMES) {
   });
 }
 
-test('on Home the whole menu is on screen, without a button', async ({ page }) => {
+test('on larger screens, the whole menu is on Home', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'larger screens only');
   await page.goto('/');
-  await expect(menuButton(page)).toBeHidden();
   for (const name of SECTION_NAMES) {
     await expect(menu(page).getByRole('link', { name, exact: true })).toBeInViewport({ ratio: 1 });
   }
 });
 
-test('in a Section, only phones put the menu behind a button', async ({ page, isMobile }) => {
-  await page.goto(linkTo('About'));
-  await expect(menuButton(page)).toBeVisible({ visible: isMobile });
-  await expect(menu(page)).toBeVisible({ visible: !isMobile });
+for (const name of ['Home', 'About']) {
+  test(`on ${name}, only phones put the menu behind a button`, async ({ page, isMobile }) => {
+    await page.goto(linkTo(name));
+    await expect(menuButton(page)).toBeVisible({ visible: isMobile });
+    await expect(menu(page)).toBeVisible({ visible: !isMobile });
+  });
+}
+
+test('on phones, Home is centred with the name on one line and the menu button top right', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phones only');
+  for (const width of [320, 390, 430]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const nameLink = page.getByRole('link', { name: 'Shehabeldin Mohamed' });
+    expect(await nameLink.evaluate((link) => link.getClientRects().length), `lines at ${width}px`).toBe(1);
+
+    const name = await nameLink.boundingBox();
+    const first = await page.getByRole('link', { name: 'LinkedIn' }).boundingBox();
+    const last = await page.getByRole('link', { name: 'Email (Google)' }).boundingBox();
+    expect(Math.abs(name.x + name.width / 2 - width / 2)).toBeLessThan(3);
+    expect(Math.abs((first.x + last.x + last.width) / 2 - width / 2)).toBeLessThan(3);
+
+    const button = await menuButton(page).boundingBox();
+    expect(button.y).toBeLessThan(40);
+    expect(button.x + button.width).toBeGreaterThan(width - 40);
+  }
 });
 
 test('a phone held sideways still gets the menu button', async ({ page, isMobile }) => {
@@ -89,6 +112,7 @@ for (const name of ['Home', 'About']) {
 
 test('Sections open by keyboard', async ({ page }) => {
   await page.goto('/');
+  await openMenu(page);
   await menu(page).getByRole('link', { name: 'Projects' }).focus();
   await page.keyboard.press('Enter');
   await expectOnly(page, 'Projects');

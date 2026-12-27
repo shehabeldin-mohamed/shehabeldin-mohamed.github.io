@@ -10,9 +10,11 @@
   color-scheme: dark;
   --background: #0a0c0b;
   --text: #eceee9;
-  --text-muted: #a3aba5;
   --line: #333a35;
   --accent: #4cc38a;
+  --cursor: #f5b031;
+
+  --gutter: clamp(1.5rem, 8vw, 9rem);
 }
 
 *,
@@ -57,7 +59,8 @@ body {
   justify-content: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 2rem clamp(1.5rem, 8vw, 9rem);
+  /* On wide screens the content is a centred 70rem column. */
+  padding: 2rem max(var(--gutter), (100% - 70rem) / 2);
   background: var(--background);
   color: var(--text);
   font: 400 1.125rem/1.6 "Schibsted Grotesk", system-ui, sans-serif;
@@ -89,7 +92,7 @@ main,
 .name {
   order: 1;
   margin-left: -0.04em;
-  font-size: clamp(2.5rem, 8vw, 8rem);
+  font-size: clamp(2.5rem, 4.4vw, 3.5rem);
   font-weight: 750;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -97,7 +100,8 @@ main,
 
 .menu {
   order: 3;
-  margin-top: clamp(2.5rem, 7vh, 4.5rem);
+  font-size: clamp(1.125rem, 1.72vw, 1.375rem);
+  margin-top: clamp(1rem, 3vh, 1.75rem);
 }
 
 .menu ul {
@@ -106,39 +110,38 @@ main,
   gap: 0.25rem clamp(1.25rem, 2.4vw, 2.25rem);
 }
 
+/* The line under an item is a background, so that it can grow from its start. */
 .menu a {
   display: block;
+  width: fit-content;
   padding: 0.5rem 0;
-  color: var(--text-muted);
-  text-underline-offset: 0.45em;
-  text-decoration-thickness: 2px;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat;
+  background-position: 0 calc(100% - 0.375rem);
+  background-size: 0% 2px;
+  transition: background-size 0.3s ease-out;
 }
 
-.menu a:hover {
-  color: var(--text);
-}
-
+.menu a:hover,
 .menu a[aria-current] {
+  background-size: 100% 2px;
   color: var(--accent);
-  text-decoration-line: underline;
 }
 
 .menu-button {
   display: none;
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 2rem;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
 }
 
 .tagline {
   order: 2;
-  margin-top: clamp(1rem, 3vh, 1.75rem);
-  font-size: clamp(1.25rem, 2.6vw, 2.25rem);
+  margin-top: clamp(0.875rem, 2.2vh, 1.25rem);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
   line-height: 1.4;
+}
+
+.highlight {
+  color: var(--accent);
+  text-decoration: underline 2px;
+  text-underline-offset: 0.22em;
 }
 
 .animated-line::after {
@@ -147,8 +150,20 @@ main,
   width: 0.08em;
   height: 1.05em;
   margin-left: 0.12em;
-  background: var(--accent);
+  background: var(--cursor);
   vertical-align: -0.16em;
+}
+
+/* One blink. It must fit inside HOLD_MS in site.js, before deleting starts. */
+.animated-line.is-complete::after {
+  animation: cursor-hidden 0.5s 0.6s;
+}
+
+@keyframes cursor-hidden {
+  from,
+  to {
+    opacity: 0;
+  }
 }
 
 .visually-hidden {
@@ -163,15 +178,15 @@ main,
 .logos {
   order: 4;
   display: flex;
-  gap: 1rem;
-  margin-top: clamp(2rem, 6vh, 3.5rem);
+  gap: 0.625rem;
+  margin-top: clamp(1rem, 3vh, 1.75rem);
 }
 
 .logos a {
   display: grid;
   place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 2.875rem;
+  height: 2.875rem;
   border: 1px solid var(--line);
   border-radius: 50%;
 }
@@ -182,8 +197,8 @@ main,
 }
 
 .logos svg {
-  width: 1.375rem;
-  height: 1.375rem;
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 body:has(.inner-section:target) {
@@ -210,6 +225,7 @@ body:has(.inner-section:target) .site-header {
 
 body:has(.inner-section:target) .name {
   margin-left: 0;
+  text-align: start;
   font-size: 1.375rem;
   letter-spacing: -0.02em;
 }
@@ -227,54 +243,132 @@ body:has(.inner-section:target) .menu ul {
   .animated-line::after {
     display: none;
   }
+
+  .menu a {
+    transition: none;
+  }
 }
 
-/* Phones: narrow screens, and touch screens too short to be a tablet. */
+/*
+ * Phones: narrow screens, and touch screens too short to be a tablet. Home is
+ * centred, and in every Section the menu fills the screen when its button,
+ * always at the top right, is pressed.
+ */
 @media (max-width: 47.99rem), (max-height: 30rem) and (pointer: coarse) {
+  /* Small enough for the name to stay on one line at 320px. */
   .name {
-    font-size: min(13vw, 4rem);
+    margin-left: 0;
+    text-align: center;
+    font-size: min(7.8vw, 3.25rem);
   }
 
   /* Small enough for the longest phrase to stay on one line at 320px. */
   .tagline {
-    font-size: clamp(1rem, 5.5vw, 1.25rem);
+    margin-top: 1.625rem;
+    text-align: center;
+    font-size: clamp(0.9375rem, 4.5vw, 1.0625rem);
   }
 
-  /* Taking only the space left over keeps the button beside the name. */
-  body:has(.inner-section:target) .name {
-    flex: 1 1 0;
+  .logos {
+    justify-content: center;
   }
 
-  body:has(.inner-section:target) .menu-button {
-    display: block;
-    order: 2;
+  .menu-button {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    z-index: 2;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
   }
 
-  body:has(.inner-section:target) .menu {
+  .menu-button svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  .menu-button[aria-expanded="false"] .icon-close,
+  .menu-button[aria-expanded="true"] .icon-open {
     display: none;
-    flex-basis: 100%;
-    margin-top: 0.75rem;
-    border-block: 1px solid var(--line);
-    padding-block: 0.5rem;
-    font-size: 1.25rem;
   }
 
-  body:has(.inner-section:target) .menu-button[aria-expanded="true"] + .menu {
+  .menu {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    margin: 0;
+    padding: 5rem var(--gutter) 2rem;
+    overflow-y: auto;
+    background: var(--background);
+  }
+
+  .menu-button[aria-expanded="true"] + .menu {
     display: block;
   }
 
-  body:has(.inner-section:target) .menu ul {
+  .menu ul {
     display: block;
+  }
+
+  .menu a {
+    font-size: 1.375rem;
+  }
+
+  /* The whole row can be tapped, although the line is only as wide as the word. */
+  .menu li {
+    position: relative;
+  }
+
+  .menu a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Behind the open menu, nothing scrolls or takes keyboard focus. */
+  body:has(.menu-button[aria-expanded="true"]) {
+    overflow: hidden;
+  }
+
+  body:has(.menu-button[aria-expanded="true"]) :is(.name, main) {
+    visibility: hidden;
+  }
+
+  /* Together these centre the name on the menu button. */
+  body:has(.inner-section:target) {
+    padding-top: 0.75rem;
+  }
+
+  body:has(.inner-section:target) .site-header {
+    min-height: 2.25rem;
+  }
+
+  body:has(.inner-section:target) .name {
+    max-width: calc(100% - 3.5rem);
   }
 }
 
 /* Without JavaScript the menu button cannot work, so the menu stays open. */
 @media (scripting: none) {
-  body:has(.inner-section:target) .menu-button {
+  .menu-button {
     display: none;
   }
 
-  body:has(.inner-section:target) .menu {
+  .menu {
     display: block;
+    position: static;
+    padding: 0;
   }
 }

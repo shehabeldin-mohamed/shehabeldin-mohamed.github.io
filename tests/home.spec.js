@@ -11,20 +11,21 @@ const home = (page) => page.getByRole('region', { name: 'Home', exact: true });
 // The moving text is hidden from screen readers, so no role can find it.
 const animatedLine = (page) => home(page).locator('p [aria-hidden="true"]');
 
-test('the animated line types and deletes only the three phrases, in order', async ({ page }) => {
+test('the animated line keeps "I\'m" and types and deletes the rest of the three phrases, in order', async ({ page }) => {
   await page.clock.install();
   await page.goto('/');
   const completed = [];
-  let sawEmpty = false;
+  let sawOnlyIm = false;
   for (let step = 0; step < 700 && completed.length < 4; step += 1) {
     const text = (await animatedLine(page).textContent()).trim();
+    expect(text).toMatch(/^I'm/);
     expect(PHRASES.some((phrase) => phrase.startsWith(text)), `unexpected text "${text}"`).toBe(true);
-    if (text === '') sawEmpty = true;
+    if (text === "I'm") sawOnlyIm = true;
     if (PHRASES.includes(text) && completed.at(-1) !== text) completed.push(text);
     await page.clock.runFor(30);
   }
   expect(completed).toEqual([...PHRASES, PHRASES[0]]);
-  expect(sawEmpty).toBe(true);
+  expect(sawOnlyIm).toBe(true);
 });
 
 test('the animated line stays still with reduced motion', async ({ page }) => {
@@ -61,12 +62,13 @@ for (const [name, url] of [
   });
 }
 
-test('Home fills the screen with the name, line, menu and logos from top to bottom', async ({ page }) => {
+test('Home fills the screen with the name, line, menu and logos from top to bottom', async ({ page, isMobile }) => {
   await page.goto(linkTo('Home'));
   const parts = [
     page.getByRole('heading', { name: 'Shehabeldin Mohamed' }),
     animatedLine(page),
-    page.getByRole('navigation', { name: 'Sections' }),
+    // On phones the menu is behind its button instead.
+    ...(isMobile ? [] : [page.getByRole('navigation', { name: 'Sections' })]),
     home(page).getByRole('link', { name: 'LinkedIn' }),
   ];
   const boxes = await Promise.all(parts.map((part) => part.boundingBox()));
@@ -75,7 +77,7 @@ test('Home fills the screen with the name, line, menu and logos from top to bott
   }
   const { height } = page.viewportSize();
   const above = boxes[0].y;
-  const below = height - (boxes[3].y + boxes[3].height);
+  const below = height - (boxes.at(-1).y + boxes.at(-1).height);
   expect(Math.abs(above - below)).toBeLessThan(40);
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(height);
 });
@@ -91,4 +93,28 @@ test('Home does not shift while the line types, even on a narrow phone', async (
     await page.clock.runFor(400);
     expect((await name.boundingBox()).y).toBe(y);
   }
+});
+
+test('the cursor blinks once after a phrase is complete, before deleting starts', async ({ page }) => {
+  // Records from the first moment, in the page, so that nothing is missed.
+  await page.addInitScript(() => {
+    window.cursorStates = [];
+    window.deletingStarted = false;
+    document.addEventListener('DOMContentLoaded', () => {
+      const line = document.querySelector('.animated-line');
+      const complete = line.textContent;
+      (function record() {
+        if (line.textContent !== complete) {
+          window.deletingStarted = true;
+          return;
+        }
+        const state = getComputedStyle(line, '::after').opacity === '0' ? 'hidden' : 'visible';
+        if (window.cursorStates.at(-1) !== state) window.cursorStates.push(state);
+        requestAnimationFrame(record);
+      }());
+    });
+  });
+  await page.goto('/');
+  await page.waitForFunction(() => window.deletingStarted);
+  expect(await page.evaluate(() => window.cursorStates)).toEqual(['visible', 'hidden', 'visible']);
 });

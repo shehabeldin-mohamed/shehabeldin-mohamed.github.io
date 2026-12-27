@@ -42,30 +42,38 @@ highlightCurrentSection();
 
 const TYPE_MS = 70;
 const DELETE_MS = 35;
-const HOLD_MS = 2000;
+const HOLD_MS = 1700;
 
 const animatedLine = document.querySelector('.animated-line');
-const phrases = [...document.querySelectorAll('.phrase')].map((phrase) => phrase.textContent);
+const highlight = animatedLine.querySelector('.highlight');
+// Only the words after "I'm" are typed and deleted, so "I'm" stays in the HTML.
+const endings = [...document.querySelectorAll('.phrase')]
+  .map((phrase) => phrase.textContent.replace("I'm ", ''));
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let timer;
+
+function show(ending, length = ending.length) {
+  highlight.textContent = ending.slice(0, length);
+  animatedLine.classList.toggle('is-complete', length === ending.length);
+}
 
 /** Starts from the first phrase, already typed, which is also what the HTML shows. */
 function restartAnimatedLine() {
   clearTimeout(timer);
   let index = 0;
-  let length = phrases[0].length;
+  let length = endings[0].length;
   let deleting = true;
-  animatedLine.textContent = phrases[0];
+  show(endings[0]);
   if (reducedMotion.matches) return;
 
   function step() {
     length += deleting ? -1 : 1;
-    animatedLine.textContent = phrases[index].slice(0, length);
+    show(endings[index], length);
     let delay = deleting ? DELETE_MS : TYPE_MS;
     if (length === 0) {
       deleting = false;
-      index = (index + 1) % phrases.length;
-    } else if (length === phrases[index].length) {
+      index = (index + 1) % endings.length;
+    } else if (length === endings[index].length) {
       deleting = true;
       delay = HOLD_MS;
     }

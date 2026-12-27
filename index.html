@@ -12,7 +12,12 @@
   <body>
     <header class="site-header">
       <h1 class="name"><a href="#home">Shehabeldin Mohamed</a></h1>
-      <button class="menu-button" type="button" aria-expanded="false" aria-controls="sections-menu">Menu</button>
+      <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sections-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="icon-open" d="M3 6h18M3 12h18M3 18h18"/>
+          <path class="icon-close" d="M5 5l14 14M19 5L5 19"/>
+        </svg>
+      </button>
       <nav class="menu" id="sections-menu" aria-label="Sections">
         <ul>
           <li><a href="#home">Home</a></li>
@@ -37,7 +42,7 @@
             <span class="phrase">I'm an AI Enthusiast</span>,
             <span class="phrase">I'm an Aspiring AI Engineer</span>
           </span>
-          <span class="animated-line" aria-hidden="true">I'm a Computer Science Student</span>
+          <span class="animated-line" aria-hidden="true">I'm <span class="highlight">a Computer Science Student</span></span>
         </p>
         <ul class="logos">
           <li>

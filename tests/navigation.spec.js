@@ -3,6 +3,7 @@ import { SECTION_NAMES, menu, openMenu, linkTo, choose, expectOnly } from './sec
 
 test('the menu lists the nine Sections in order', async ({ page }) => {
   await page.goto('/');
+  await openMenu(page);
   await expect(menu(page).getByRole('link')).toHaveText(SECTION_NAMES);
 });
 
@@ -26,6 +27,7 @@ for (const unknown of ['#nope', '#sections-menu', '#About%20me']) {
   test(`the unknown link ${unknown} shows Home`, async ({ page }) => {
     await page.goto(`/${unknown}`);
     await expectOnly(page, 'Home');
+    await openMenu(page);
     await expect(menu(page).locator('[aria-current]')).toHaveText(['Home']);
   });
 }
@@ -54,4 +56,19 @@ test('opening a Section moves the name and menu to the top', async ({ page }) =>
   expect(inSection.y).toBeLessThan(60);
   await name.click();
   await expectOnly(page, 'Home');
+});
+
+test('the line under a menu item grows while hovered, unless motion is reduced', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'phones have no hover');
+  const item = menu(page).getByRole('link', { name: 'Experience' });
+  const isAnimating = () => item.evaluate((link) => link.getAnimations().length > 0);
+  for (const [reducedMotion, animates] of [['no-preference', true], ['reduce', false]]) {
+    await page.mouse.move(0, 0);
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/');
+    // Slowed down so that the check cannot miss it.
+    if (animates) await item.evaluate((link) => { link.style.transitionDuration = '5s'; });
+    await item.hover();
+    expect(await isAnimating(), reducedMotion).toBe(animates);
+  }
 });
