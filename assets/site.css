@@ -156,10 +156,18 @@ main,
 
 .entry > .entry-date {
   grid-column: 2;
-  grid-row: 1;
+  /* Two rows, so that a second line does not push the details down. */
+  grid-row: 1 / span 2;
+  text-align: end;
 }
 
-.entry > :first-child,
+/* Wide enough for the university's name to stay on one line beside the date. */
+#education .entry {
+  max-width: 60rem;
+}
+
+.entry > h3,
+.entry > .entry-strong,
 .entry > .entry-date {
   align-self: baseline;
 }
@@ -173,9 +181,44 @@ main,
   font-weight: 600;
 }
 
+/* A logo sits to the left, level with the first line. */
+.entry:has(.entry-logo) {
+  --logo-size: 2.5rem;
+  position: relative;
+  padding-left: calc(var(--logo-size) + 1rem);
+}
+
+.entry:has(.emblem) {
+  --logo-size: 4.5rem;
+}
+
+.entry > .entry-logo {
+  /* Placed against the whole entry, not the first column. */
+  grid-column: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  margin-top: 0.375rem;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+/* The university's emblem is round and detailed, so it is larger and has no tile. */
+.entry > .emblem {
+  padding: 0;
+  border: 0;
+}
+
 li.entry {
   padding-block: 1rem;
   border-top: 1px solid var(--line);
+}
+
+li.entry > .entry-logo {
+  top: 1rem;
 }
 
 .inner-section h3 + ul,
@@ -431,6 +474,14 @@ body:has(.inner-section:target) .menu ul {
   /* The date goes under the rest. */
   .entry {
     display: block;
+  }
+
+  .entry > .entry-date {
+    text-align: start;
+  }
+
+  .entry:has(.emblem) {
+    --logo-size: 3.5rem;
   }
 
   .menu-button {
