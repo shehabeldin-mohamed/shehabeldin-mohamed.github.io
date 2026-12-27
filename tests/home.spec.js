@@ -3,6 +3,7 @@ import { linkTo } from './sections.js';
 
 const PHRASES = [
   "I'm a Computer Science Student",
+  "I'm a Developer",
   "I'm an AI Enthusiast",
   "I'm an Aspiring AI Engineer",
 ];
@@ -11,12 +12,12 @@ const home = (page) => page.getByRole('region', { name: 'Home', exact: true });
 // The moving text is hidden from screen readers, so no role can find it.
 const animatedLine = (page) => home(page).locator('p [aria-hidden="true"]');
 
-test('the animated line keeps "I\'m" and types and deletes the rest of the three phrases, in order', async ({ page }) => {
+test('the animated line keeps "I\'m" and types and deletes the rest of the phrases, in order', async ({ page }) => {
   await page.clock.install();
   await page.goto('/');
   const completed = [];
   let sawOnlyIm = false;
-  for (let step = 0; step < 700 && completed.length < 4; step += 1) {
+  for (let step = 0; step < 700 && completed.length <= PHRASES.length; step += 1) {
     const text = (await animatedLine(page).textContent()).trim();
     expect(text).toMatch(/^I'm/);
     expect(PHRASES.some((phrase) => phrase.startsWith(text)), `unexpected text "${text}"`).toBe(true);
@@ -38,7 +39,7 @@ test('the animated line stays still with reduced motion', async ({ page }) => {
   }
 });
 
-test('screen readers get all three phrases as text that never changes', async ({ page }) => {
+test('screen readers get all the phrases as text that never changes', async ({ page }) => {
   await page.clock.install();
   await page.goto('/');
   const before = await home(page).ariaSnapshot();

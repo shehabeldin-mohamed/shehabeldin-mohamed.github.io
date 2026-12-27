@@ -9,19 +9,29 @@ async function openSection(page, name) {
 
 // Each Section's whole text is compared, so nothing can be missing, misplaced or added.
 
-test('About shows the agreed text, with no photo placeholder', async ({ page }) => {
+test('About shows the photo, the agreed text, city, email and interests', async ({ page }) => {
   const about = await openSection(page, 'About');
-  await expect(about).toHaveText(
-    "About I'm Shehab, a final-year Computer Science student at the Polish-Japanese Academy of Information Technology in Warsaw, specializing in Intelligent Data Processing Systems. As a Data Engineer Trainee at Innowise, I built Python and SQL data loaders, Airflow pipelines and a Snowflake data warehouse. I'm now moving into AI engineering and looking for full-time opportunities.",
-  );
-  // The text starts right under the heading, so no space is held for a photo.
-  const heading = await about.getByRole('heading').boundingBox();
-  const text = await about.getByRole('paragraph').boundingBox();
-  expect(text.x).toBeCloseTo(heading.x, 0);
-  expect(text.y - (heading.y + heading.height)).toBeLessThan(60);
+  await expect(about).toHaveText([
+    'About',
+    "I'm Shehab, a final-year Computer Science student at the Polish-Japanese Academy of Information Technology in Warsaw, specializing in Intelligent Data Processing Systems. As a Data Engineer Trainee at Innowise, I built Python and SQL data loaders, Airflow pipelines and a Snowflake data warehouse. I'm now moving into AI engineering and looking for full-time opportunities.",
+    'City: Warsaw, Poland',
+    'Email: shehabkh249@gmail.com',
+    'Interests',
+    'AI Agents',
+    'Computer Vision',
+    'Data Engineering',
+    'Tech Events',
+    'Fitness & Nutrition',
+    'Fashion',
+  ].join(' '));
+  await expect(about.getByRole('link', { name: 'shehabkh249@gmail.com' })).toHaveAttribute('href', 'mailto:shehabkh249@gmail.com');
+
+  const photo = about.getByRole('img', { name: 'Shehabeldin Mohamed' });
+  await expect(photo).toBeVisible();
+  await expect.poll(() => photo.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
 });
 
-test('Education shows the degree, then five certifications, then two scholarships', async ({ page }) => {
+test('Education shows the degree, then five certifications, then two awards', async ({ page }) => {
   const education = await openSection(page, 'Education');
   await expect(education).toHaveText([
     'Education',
@@ -29,15 +39,16 @@ test('Education shows the degree, then five certifications, then two scholarship
     'B.Sc. Computer Science',
     'Specialization: Intelligent Data Processing Systems',
     'Oct 2023 – Feb 2027 (expected) Warsaw, Poland',
+    'Relevant coursework: Artificial Intelligence, Machine Vision, Statistical Data Analysis, Algorithms & Data Structures, Software Engineering, Relational Databases, Distributed Programming',
     'Certifications',
-    'Claude Code 101 Claude Academy, Anthropic Dec 2026',
-    'Astronomer Certification for Apache Airflow 3 Fundamentals Astronomer Jul 2026',
-    'Astronomer Certification DAG Authoring for Apache Airflow 3 Astronomer Jul 2026',
-    'Intermediate Python DataCamp Dec 2025',
-    'Git Fundamentals DataCamp Dec 2025',
-    'Scholarships',
-    "Rector's Scholarship for Academic Excellence 2026/2027 winter semester",
-    "Rector's Scholarship for Academic Excellence 2023/2024 summer semester",
+    'Claude Code 101 Claude Academy, Anthropic Dec 2026 View credential',
+    'Astronomer Certification for Apache Airflow 3 Fundamentals Astronomer Jul 2026 View credential',
+    'Astronomer Certification DAG Authoring for Apache Airflow 3 Astronomer Jul 2026 View credential',
+    'Intermediate Python DataCamp Dec 2025 View credential',
+    'Git Fundamentals DataCamp Dec 2025 View credential',
+    'Honors & awards',
+    "Rector's Scholarship Polish-Japanese Academy of Information Technology 2026/2027 winter semester",
+    "Rector's Scholarship Polish-Japanese Academy of Information Technology 2023/2024 summer semester",
   ].join(' '));
 });
 
@@ -49,12 +60,9 @@ test('Experience shows the Innowise traineeship and its three pieces of work', a
     'Data Engineer',
     'Trainee',
     'Feb 2026 – Jul 2026 Warsaw, Poland',
-    'Snowflake data warehouse',
-    'Medallion architecture with stored procedures and streams orchestrated by Airflow, audit logging, time travel, a secure view with row-level security, and a Power BI dashboard.',
-    'Python and SQL data loader',
-    'One-to-many schema for 1,000 rooms and 10,000 students, and a command-line loader using OOP, SOLID and raw SQL, with indexes, JSON/XML export, Docker and GitHub Actions CI.',
-    'Airflow and MongoDB pipeline',
-    'A file-sensor DAG with empty-file branching and Pandas cleaning in a TaskGroup, plus a Dataset-triggered DAG that loads MongoDB.',
+    'Snowflake data warehouse: Built a medallion architecture warehouse using stored procedures and streams orchestrated by Airflow. Added audit logging, time-travel queries, a secure view with row-level security, and a Power BI dashboard.',
+    'Python & SQL data loader: Designed a relational schema for 1,000 rooms and 10,000 students and built a command-line loader in Python with raw SQL. Wrote analytical queries, proposed indexes to optimize them, and set up Docker and GitHub Actions CI.',
+    'Airflow & MongoDB pipeline: Built two DAGs: one waits for a file, handles empty files and cleans the data with Pandas; the second is triggered by the first through a Dataset and loads the results into MongoDB. Wrote aggregation queries for analysis.',
   ].join(' '));
 
   // "Trainee" is directly below "Data Engineer".
@@ -64,27 +72,45 @@ test('Experience shows the Innowise traineeship and its three pieces of work', a
   expect(level.x).toBeCloseTo(role.x, 0);
   expect(gap).toBeGreaterThan(-1);
   expect(gap).toBeLessThan(10);
+
+  // The logo does not run into the list.
+  const logo = await experience.locator('svg').boundingBox();
+  const list = await experience.getByRole('list').boundingBox();
+  expect(list.y).toBeGreaterThan(logo.y + logo.height + 8);
 });
 
-test('Volunteering shows WAWTech 2026, its date and what the owner did', async ({ page }) => {
+test('Volunteering shows WAWTech 2026, its date, what the owner did and a photo', async ({ page }) => {
   const volunteering = await openSection(page, 'Volunteering');
   await expect(volunteering).toHaveText([
     'Volunteering',
     'WAWTech 2026',
     'Volunteer',
     'An international tech conference by DOU',
-    'Nov 2026',
+    'Nov 2026 Warsaw, Poland',
     'Helped prepare tickets and welcome packages.',
     'Helped the team check in 3,000+ attendees, issue badges and guide them around the venue.',
     'Helped with badge verification and logistics.',
   ].join(' '));
+
+  const photo = volunteering.getByRole('img', { name: /WAWTech 2026/ });
+  await expect(photo).toBeVisible();
+  // The photo, and the logo that screen readers skip, have both loaded.
+  const images = volunteering.locator('img');
+  await expect(images).toHaveCount(2);
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  }
 });
 
-test('Education shows a logo for the university and each certification', async ({ page }) => {
-  const education = await openSection(page, 'Education');
+for (const [name, count, what] of [
+  ['Education', 8, 'the university, each certification and each award'],
+  ['Experience', 1, 'the employer'],
+]) test(`${name} shows a logo for ${what}`, async ({ page }) => {
+  const section = await openSection(page, name);
   // Screen readers skip the logos, because the names are in the text.
-  const logos = education.locator('svg[aria-hidden="true"]');
-  await expect(logos).toHaveCount(6);
+  const logos = section.locator('svg[aria-hidden="true"]:not(a svg)');
+  await expect(logos).toHaveCount(count);
   for (const logo of await logos.all()) {
     await expect(logo).toBeVisible();
     // A logo missing from the icon file would draw nothing.
@@ -115,3 +141,21 @@ test('on larger screens, the university is on one line with the date and city to
   expect(Math.abs(date.y - name.y)).toBeLessThan(8);
   expect(degree.y - (name.y + name.height), 'gap under the name').toBeLessThan(10);
 });
+
+for (const [certification, url] of [
+  ['Claude Code 101', 'https://academy.claude.com/verify/76413662ce481f3045545393471e2f13'],
+  ['Astronomer Certification for Apache Airflow 3 Fundamentals', 'https://www.credly.com/badges/cbe1cd4a-6f74-46e8-bf06-11df6a5e576a/public_url'],
+  ['Astronomer Certification DAG Authoring for Apache Airflow 3', 'https://www.credly.com/badges/781043a4-0de1-4b36-b38b-c0caa6a34d0f/public_url'],
+  ['Intermediate Python', 'https://www.datacamp.com/statement-of-accomplishment/course/f4191c4968fd419defa2c0dd0f1a29a9eb795a81?raw=1'],
+  ['Git Fundamentals', 'https://www.datacamp.com/statement-of-accomplishment/track/eb40e87f2b3f3f63eef68e6274bd59777753dfae?raw=1'],
+]) {
+  test(`${certification} links to its credential, in a new tab`, async ({ page }) => {
+    const education = await openSection(page, 'Education');
+    // The name says which certification it is, for screen readers that list links alone.
+    const link = education.getByRole('listitem').filter({ hasText: certification })
+      .getByRole('link', { name: `View credential: ${certification}`, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', url);
+    await expect(link).toHaveAttribute('target', '_blank');
+  });
+}
