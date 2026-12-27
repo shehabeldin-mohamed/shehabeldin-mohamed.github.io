@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Shehabeldin Mohamed</title>
     <meta name="description" content="Portfolio of Shehabeldin Mohamed, Computer Science student and aspiring AI engineer in Warsaw, Poland.">
+    <!-- Not deferred, so that the theme is set before anything is drawn. -->
+    <script src="assets/theme.js"></script>
     <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/site.css">
     <script src="assets/site.js" defer></script>
@@ -12,6 +14,12 @@
   <body>
     <header class="site-header">
       <h1 class="name"><a href="#home">Shehabeldin Mohamed</a></h1>
+      <button class="theme-button" type="button" aria-label="Light mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="icon-sun" d="M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          <path class="icon-moon" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>
+        </svg>
+      </button>
       <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sections-menu">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path class="icon-open" d="M3 6h18M3 12h18M3 18h18"/>

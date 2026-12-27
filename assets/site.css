@@ -15,6 +15,17 @@
   --cursor: #f5b031;
 
   --gutter: clamp(1.5rem, 8vw, 9rem);
+  /* On wide screens the content is a centred 70rem column. */
+  --side: max(var(--gutter), (100% - 70rem) / 2);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f8f8f4;
+  --text: #000;
+  --line: #c9cec9;
+  --accent: #0b6b43;
+  --cursor: #b87400;
 }
 
 *,
@@ -59,8 +70,7 @@ body {
   justify-content: center;
   min-height: 100vh;
   min-height: 100svh;
-  /* On wide screens the content is a centred 70rem column. */
-  padding: 2rem max(var(--gutter), (100% - 70rem) / 2);
+  padding: 2rem var(--side);
   background: var(--background);
   color: var(--text);
   font: 400 1.125rem/1.6 "Schibsted Grotesk", system-ui, sans-serif;
@@ -127,7 +137,52 @@ main,
   color: var(--accent);
 }
 
+.theme-button,
 .menu-button {
+  place-items: center;
+  position: absolute;
+  z-index: 2;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.theme-button {
+  display: grid;
+  top: 1.375rem;
+  /* The icon, not the larger area around it, lines up with the content. */
+  right: calc(var(--side) - 0.6875rem);
+}
+
+.theme-button:hover {
+  color: var(--accent);
+}
+
+.menu-button {
+  display: none;
+}
+
+.theme-button svg,
+.menu-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.theme-button svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* The icon shows the theme that the button switches to. */
+:root[data-theme="light"] .icon-sun,
+:root:not([data-theme="light"]) .icon-moon {
   display: none;
 }
 
@@ -221,6 +276,8 @@ body:has(.inner-section:target) .site-header {
   align-items: center;
   justify-content: space-between;
   gap: 0.25rem 1.5rem;
+  /* Room for the theme button. */
+  padding-right: 3.25rem;
 }
 
 body:has(.inner-section:target) .name {
@@ -275,27 +332,19 @@ body:has(.inner-section:target) .menu ul {
 
   .menu-button {
     display: grid;
-    place-items: center;
-    position: absolute;
-    z-index: 2;
     top: 0.5rem;
     right: 0.5rem;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    cursor: pointer;
+  }
+
+  .theme-button {
+    top: 0.5rem;
+    right: 3.25rem;
   }
 
   .menu-button svg {
     width: 1.75rem;
     height: 1.75rem;
-    fill: none;
-    stroke: currentColor;
     stroke-width: 2.5;
-    stroke-linecap: round;
   }
 
   .menu-button[aria-expanded="false"] .icon-close,
@@ -346,22 +395,25 @@ body:has(.inner-section:target) .menu ul {
     visibility: hidden;
   }
 
-  /* Together these centre the name on the menu button. */
+  /* Together these centre the name on the two buttons. */
   body:has(.inner-section:target) {
     padding-top: 0.75rem;
   }
 
   body:has(.inner-section:target) .site-header {
     min-height: 2.25rem;
+    padding-right: 0;
   }
 
+  /* Small enough to stay on one line beside the two buttons at 320px. */
   body:has(.inner-section:target) .name {
-    max-width: calc(100% - 3.5rem);
+    font-size: min(5.6vw, 1.375rem);
   }
 }
 
-/* Without JavaScript the menu button cannot work, so the menu stays open. */
+/* Without JavaScript neither button can work, so the menu stays open. */
 @media (scripting: none) {
+  .theme-button,
   .menu-button {
     display: none;
   }
