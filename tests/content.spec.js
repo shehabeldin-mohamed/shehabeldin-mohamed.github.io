@@ -7,6 +7,13 @@ async function openSection(page, name) {
   return page.getByRole('region', { name, exact: true });
 }
 
+/** Asserts that a link is on screen and opens the address in a new tab. */
+async function expectNewTabLink(link, url) {
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', url);
+  await expect(link).toHaveAttribute('target', '_blank');
+}
+
 // Each Section's whole text is compared, so nothing can be missing, misplaced or added.
 
 test('About shows the photo, the agreed text, city, email and interests', async ({ page }) => {
@@ -154,9 +161,7 @@ for (const [certification, url] of [
     // The name says which certification it is, for screen readers that list links alone.
     const link = education.getByRole('listitem').filter({ hasText: certification })
       .getByRole('link', { name: `View credential: ${certification}`, exact: true });
-    await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute('href', url);
-    await expect(link).toHaveAttribute('target', '_blank');
+    await expectNewTabLink(link, url);
   });
 }
 
@@ -188,9 +193,7 @@ for (const [project, repository] of [
     const projects = await openSection(page, 'Projects');
     const card = projects.getByRole('article').filter({ has: page.getByRole('heading', { name: project, exact: true }) });
     const link = card.getByRole('link', { name: `View code: ${project}`, exact: true });
-    await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute('href', `https://github.com/shehabeldin-mohamed/${repository}`);
-    await expect(link).toHaveAttribute('target', '_blank');
+    await expectNewTabLink(link, `https://github.com/shehabeldin-mohamed/${repository}`);
   });
 }
 
