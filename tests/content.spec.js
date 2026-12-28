@@ -159,3 +159,74 @@ for (const [certification, url] of [
     await expect(link).toHaveAttribute('target', '_blank');
   });
 }
+
+test('Projects shows a card for each project, with a description, technologies and a link', async ({ page }) => {
+  const projects = await openSection(page, 'Projects');
+  await expect(projects).toHaveText([
+    'Projects',
+    'School Management Database System',
+    'A 12-table relational schema implemented in Oracle and SQL Server, with stored procedures, triggers and analytical queries.',
+    'PL/SQL T-SQL Vertabelo',
+    'View code',
+    'InnPoint',
+    'A desktop hotel management system with role-based dashboards for reservations, check-in and check-out.',
+    'Java Swing Hibernate H2',
+    'View code',
+    'Database Management System in C++',
+    'An application for creating, modifying and querying databases with SQL-like commands, data type validation, and saving and loading tables from text files.',
+    'C++ CMake',
+    'View code',
+  ].join(' '));
+});
+
+for (const [project, repository] of [
+  ['School Management Database System', 'school-management-database-system'],
+  ['InnPoint', 'InnPoint'],
+  ['Database Management System in C++', 'database-management-system-in-cpp'],
+]) {
+  test(`${project} links to its repository, in a new tab`, async ({ page }) => {
+    const projects = await openSection(page, 'Projects');
+    const card = projects.getByRole('article').filter({ has: page.getByRole('heading', { name: project, exact: true }) });
+    const link = card.getByRole('link', { name: `View code: ${project}`, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', `https://github.com/shehabeldin-mohamed/${repository}`);
+    await expect(link).toHaveAttribute('target', '_blank');
+  });
+}
+
+const SKILLS = {
+  'Languages & Databases': ['Python', 'SQL', 'Java', 'PostgreSQL', 'MySQL', 'MongoDB', 'SQL Server', 'Oracle', 'Snowflake'],
+  'Frameworks & Libraries': ['Airflow', 'Pandas', 'NumPy', 'Spring Boot', 'Hibernate', 'JUnit', 'pytest'],
+  'Tools & Platforms': ['Git', 'GitHub Actions', 'Docker', 'Power BI', 'Jira'],
+  'Currently Learning': ['FastAPI', 'LangGraph', 'RAG'],
+};
+
+test('Skills shows four categories, then the spoken languages with levels', async ({ page }) => {
+  const skills = await openSection(page, 'Skills');
+  await expect(skills).toHaveText([
+    'Skills',
+    ...Object.entries(SKILLS).flat(2),
+    'Spoken languages',
+    'Arabic (native)',
+    'English (C1)',
+    'Polish (A1)',
+  ].join(' '));
+});
+
+for (const [category, names] of Object.entries(SKILLS)) {
+  test(`${category} shows a logo or an icon beside each skill`, async ({ page }) => {
+    const skills = await openSection(page, 'Skills');
+    const card = skills.getByRole('article').filter({ has: page.getByRole('heading', { name: category, exact: true }) });
+    const items = card.getByRole('listitem');
+    await expect(items).toHaveText(names);
+    for (const item of await items.all()) {
+      // Screen readers skip the logo, because the label names the skill.
+      const logo = item.locator('img[alt=""], svg[aria-hidden="true"]');
+      await expect(logo).toHaveCount(1);
+      await logo.scrollIntoViewIfNeeded();
+      await expect(logo).toBeVisible();
+      // A missing file or icon would draw nothing.
+      await expect.poll(() => logo.evaluate((element) => element.naturalWidth ?? element.getBBox().width)).toBeGreaterThan(0);
+    }
+  });
+}
