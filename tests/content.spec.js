@@ -198,9 +198,9 @@ for (const [project, repository] of [
 }
 
 const SKILLS = {
-  'Languages & Databases': ['Python', 'SQL', 'Java', 'PostgreSQL', 'MySQL', 'MongoDB', 'SQL Server', 'Oracle', 'Snowflake'],
-  'Frameworks & Libraries': ['Airflow', 'Pandas', 'NumPy', 'Spring Boot', 'Hibernate', 'JUnit', 'pytest'],
-  'Tools & Platforms': ['Git', 'GitHub Actions', 'Docker', 'Power BI', 'Jira'],
+  'Languages & Databases': ['Python', 'SQL', 'Java', 'PostgreSQL', 'MySQL', 'SQL Server', 'Oracle', 'MongoDB'],
+  'Data & Orchestration': ['Airflow', 'Snowflake', 'Pandas', 'NumPy', 'Power BI'],
+  'Tools & Technologies': ['Docker', 'Git', 'GitHub Actions', 'Spring Boot', 'Hibernate', 'pytest', 'JUnit', 'Jira'],
   'Currently Learning': ['FastAPI', 'LangGraph', 'RAG'],
 };
 
