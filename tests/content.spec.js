@@ -165,22 +165,44 @@ for (const [certification, url] of [
   });
 }
 
-test('Projects shows a card for each project, with a description, technologies and a link', async ({ page }) => {
+test('Projects shows a card for each project, with bullet points, a link and technologies', async ({ page }) => {
   const projects = await openSection(page, 'Projects');
   await expect(projects).toHaveText([
     'Projects',
     'School Management Database System',
-    'A 12-table relational schema implemented in Oracle and SQL Server, with stored procedures, triggers and analytical queries.',
+    'A 12-table relational schema.',
+    'Implemented in Oracle and SQL Server.',
+    'Stored procedures, triggers and analytical queries.',
+    'GitHub',
     'PL/SQL T-SQL Vertabelo',
-    'View code',
     'InnPoint',
-    'A desktop hotel management system with role-based dashboards for reservations, check-in and check-out.',
+    'A desktop hotel management system.',
+    'Role-based dashboards for reservations, check-in and check-out.',
+    'GitHub',
     'Java Swing Hibernate H2',
-    'View code',
     'Database Management System in C++',
-    'An application for creating, modifying and querying databases with SQL-like commands, data type validation, and saving and loading tables from text files.',
+    'An application for creating, modifying and querying databases with SQL-like commands.',
+    'Data type validation.',
+    'Saving and loading tables from text files.',
+    'GitHub',
     'C++ CMake',
-    'View code',
+    'Puszka Pandory Recreation',
+    'A simplified recreation of a classic Polish text adventure, played with English commands.',
+    'A 15x15 map with six types of terrain, an inventory and item-based puzzles.',
+    'Changes to the world, such as dug holes, last until the game restarts.',
+    'GitHub',
+    'SWI-Prolog',
+    'Spring Code Formatter',
+    'A web application that formats Java code with google-java-format and reports syntax errors.',
+    'Saves code under a unique ID for 10 seconds to 90 days, then deletes it.',
+    'GitHub',
+    'Java Spring Boot Thymeleaf Gradle',
+    'Spring Multilingual Personal Data Generator',
+    'A web application that generates realistic personal data in 10 languages.',
+    'Optional fields, such as address, job and email.',
+    'Column headings translated into the selected language.',
+    'GitHub',
+    'Java Spring Boot Thymeleaf Datafaker Gradle',
   ].join(' '));
 });
 
@@ -188,11 +210,14 @@ for (const [project, repository] of [
   ['School Management Database System', 'school-management-database-system'],
   ['InnPoint', 'InnPoint'],
   ['Database Management System in C++', 'database-management-system-in-cpp'],
+  ['Puszka Pandory Recreation', 'puszka-pandory-recreation'],
+  ['Spring Code Formatter', 'spring-code-formatter'],
+  ['Spring Multilingual Personal Data Generator', 'spring-multilingual-personal-data-generator'],
 ]) {
   test(`${project} links to its repository, in a new tab`, async ({ page }) => {
     const projects = await openSection(page, 'Projects');
     const card = projects.getByRole('article').filter({ has: page.getByRole('heading', { name: project, exact: true }) });
-    const link = card.getByRole('link', { name: `View code: ${project}`, exact: true });
+    const link = card.getByRole('link', { name: `GitHub: ${project}`, exact: true });
     await expectNewTabLink(link, `https://github.com/shehabeldin-mohamed/${repository}`);
   });
 }
