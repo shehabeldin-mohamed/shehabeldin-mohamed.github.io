@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shehabeldin Mohamed</title>
+    <meta name="description" content="Portfolio of Shehabeldin Mohamed, Computer Science student and aspiring AI engineer in Warsaw, Poland.">
+    <!-- Not deferred, so that the theme is set before anything is drawn. -->
+    <script src="assets/theme.js"></script>
+    <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/site.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1 class="name"><a href="#home">Shehabeldin Mohamed</a></h1>
+      <button class="theme-button" type="button" aria-label="Light mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="icon-sun" d="M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          <path class="icon-moon" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>
+        </svg>
+      </button>
+      <button class="menu-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sections-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="icon-open" d="M3 6h18M3 12h18M3 18h18"/>
+          <path class="icon-close" d="M5 5l14 14M19 5L5 19"/>
+        </svg>
+      </button>
+      <nav class="menu" id="sections-menu" aria-label="Sections">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#volunteering">Volunteering</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="home" aria-label="Home">
+        <p class="tagline">
+          <!-- Screen readers read these phrases; the animated line types them. -->
+          <span class="visually-hidden">
+            <span class="phrase">I'm a Computer Science Student</span>,
+            <span class="phrase">I'm a Developer</span>,
+            <span class="phrase">I'm an AI Enthusiast</span>,
+            <span class="phrase">I'm an Aspiring AI Engineer</span>
+          </span>
+          <span class="animated-line" aria-hidden="true">I'm <span class="highlight">a Computer Science Student</span></span>
+        </p>
+        <ul class="logos">
+          <li>
+            <a href="https://www.linkedin.com/in/shehabeldin-mohamed/" aria-label="LinkedIn">
+              <svg aria-hidden="true"><use href="assets/icons.svg#linkedin"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/shehabeldin-mohamed" aria-label="GitHub">
+              <svg aria-hidden="true"><use href="assets/icons.svg#github"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:shehabkh249@gmail.com" aria-label="Email (Google)">
+              <svg aria-hidden="true"><use href="assets/icons.svg#google"/></svg>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="inner-section" id="about" aria-labelledby="about-heading">
+        <h2 id="about-heading">About</h2>
+        <div class="photo-row">
+          <img class="photo" src="assets/photo.jpg" loading="lazy" width="800" height="1000" alt="Shehabeldin Mohamed">
+          <div class="about-text">
+            <p>I'm Shehab, a final-year Computer Science student at the Polish-Japanese Academy of Information Technology in Warsaw, specializing in Intelligent Data Processing Systems. As a Data Engineer Trainee at Innowise, I built Python and SQL data loaders, Airflow pipelines and a Snowflake data warehouse. I'm now moving into AI engineering and looking for full-time opportunities.</p>
+            <ul class="facts">
+              <li><svg class="line-icon" aria-hidden="true"><use href="assets/icons.svg#chevron"/></svg><span><strong>City:</strong> Warsaw, Poland</span></li>
+              <li><svg class="line-icon" aria-hidden="true"><use href="assets/icons.svg#chevron"/></svg><span><strong>Email:</strong> <a href="mailto:shehabkh249@gmail.com">shehabkh249@gmail.com</a></span></li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Interests</h3>
+        <ul class="interests">
+          <li><svg class="line-icon" aria-hidden="true"><use href="assets/icons.svg#agents"/></svg><span>AI Agents</span></li>
+          <li><svg class="line-icon" aria-hidden="true"><use href="assets/icons.svg#vision"/></svg><span>Computer Vision</span></li>
+          <li><svg class="line-icon" aria-hidden="true"><use href="assets/icons.svg#data"/></svg><span>Data Engineering</span></li>
+          <li><svg class="line-icon" aria-hidden="true"><use href="assets/icons.svg#community"/></svg><span>Tech Events</span></li>
+          <li><svg class="line-icon" aria-hidden="true"><use href="assets/icons.svg#fitness"/></svg><span>Fitness &amp; Nutrition</span></li>
+          <li><svg class="line-icon" aria-hidden="true"><use href="assets/icons.svg#fashion"/></svg><span>Fashion</span></li>
+        </ul>
+      </section>
+
+      <section class="inner-section" id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <div class="entry">
+          <svg class="entry-logo emblem" aria-hidden="true"><use href="assets/icons.svg#pjait"/></svg>
+          <h3>Polish-Japanese Academy of Information Technology</h3>
+          <p>B.Sc. Computer Science</p>
+          <p>Specialization: Intelligent Data Processing Systems</p>
+          <p class="entry-date">
+            Oct 2023 – Feb 2027 (expected)<br>
+            Warsaw, Poland
+          </p>
+          <p class="entry-wide">Relevant coursework: Artificial Intelligence, Machine Vision, Statistical Data Analysis, Algorithms &amp; Data Structures, Software Engineering, Relational Databases, Distributed Programming</p>
+        </div>
+
+        <h3>Certifications</h3>
+        <ul>
+          <li class="entry">
+            <svg class="entry-logo" aria-hidden="true"><use href="assets/icons.svg#anthropic"/></svg>
+            <p class="entry-strong">Claude Code 101</p>
+            <p>Claude Academy, Anthropic</p>
+            <p class="entry-date">Dec 2026</p>
+            <p>
+              <a class="external-link" href="https://academy.claude.com/verify/76413662ce481f3045545393471e2f13" target="_blank" rel="noopener" aria-label="View credential: Claude Code 101">
+                View credential
+                <svg aria-hidden="true"><use href="assets/icons.svg#new-tab"/></svg>
+              </a>
+            </p>
+          </li>
+          <li class="entry">
+            <svg class="entry-logo" aria-hidden="true"><use href="assets/icons.svg#astronomer"/></svg>
+            <p class="entry-strong">Astronomer Certification for Apache Airflow 3 Fundamentals</p>
+            <p>Astronomer</p>
+            <p class="entry-date">Jul 2026</p>
+            <p>
+              <a class="external-link" href="https://www.credly.com/badges/cbe1cd4a-6f74-46e8-bf06-11df6a5e576a/public_url" target="_blank" rel="noopener" aria-label="View credential: Astronomer Certification for Apache Airflow 3 Fundamentals">
+                View credential
+                <svg aria-hidden="true"><use href="assets/icons.svg#new-tab"/></svg>
+              </a>
+            </p>
+          </li>
+          <li class="entry">
+            <svg class="entry-logo" aria-hidden="true"><use href="assets/icons.svg#astronomer"/></svg>
+            <p class="entry-strong">Astronomer Certification DAG Authoring for Apache Airflow 3</p>
+            <p>Astronomer</p>
+            <p class="entry-date">Jul 2026</p>
+            <p>
+              <a class="external-link" href="https://www.credly.com/badges/781043a4-0de1-4b36-b38b-c0caa6a34d0f/public_url" target="_blank" rel="noopener" aria-label="View credential: Astronomer Certification DAG Authoring for Apache Airflow 3">
+                View credential
+                <svg aria-hidden="true"><use href="assets/icons.svg#new-tab"/></svg>
+              </a>
+            </p>
+          </li>
+          <li class="entry">
+            <svg class="entry-logo" aria-hidden="true"><use href="assets/icons.svg#datacamp"/></svg>
+            <p class="entry-strong">Intermediate Python</p>
+            <p>DataCamp</p>
+            <p class="entry-date">Dec 2025</p>
+            <p>
+              <a class="external-link" href="https://www.datacamp.com/statement-of-accomplishment/course/f4191c4968fd419defa2c0dd0f1a29a9eb795a81?raw=1" target="_blank" rel="noopener" aria-label="View credential: Intermediate Python">
+                View credential
+                <svg aria-hidden="true"><use href="assets/icons.svg#new-tab"/></svg>
+              </a>
+            </p>
+          </li>
+          <li class="entry">
+            <svg class="entry-logo" aria-hidden="true"><use href="assets/icons.svg#datacamp"/></svg>
+            <p class="entry-strong">Git Fundamentals</p>
+            <p>DataCamp</p>
+            <p class="entry-date">Dec 2025</p>
+            <p>
+              <a class="external-link" href="https://www.datacamp.com/statement-of-accomplishment/track/eb40e87f2b3f3f63eef68e6274bd59777753dfae?raw=1" target="_blank" rel="noopener" aria-label="View credential: Git Fundamentals">
+                View credential
+                <svg aria-hidden="true"><use href="assets/icons.svg#new-tab"/></svg>
+              </a>
+            </p>
+          </li>
+        </ul>
+
+        <h3>Honors & awards</h3>
+        <ul>
+          <li class="entry">
+            <svg class="entry-logo emblem" aria-hidden="true"><use href="assets/icons.svg#pjait"/></svg>
+            <p class="entry-strong">Rector's Scholarship</p>
+            <p>Polish-Japanese Academy of Information Technology</p>
+            <p class="entry-date">2026/2027 winter semester</p>
+          </li>
+          <li class="entry">
+            <svg class="entry-logo emblem" aria-hidden="true"><use href="assets/icons.svg#pjait"/></svg>
+            <p class="entry-strong">Rector's Scholarship</p>
+            <p>Polish-Japanese Academy of Information Technology</p>
+            <p class="entry-date">2023/2024 summer semester</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="inner-section" id="experience" aria-labelledby="experience-heading">
+        <h2 id="experience-heading">Experience</h2>
+        <div class="entry">
+          <svg class="entry-logo" aria-hidden="true"><use href="assets/icons.svg#innowise"/></svg>
+          <h3>Innowise</h3>
+          <p class="entry-strong">Data Engineer</p>
+          <p>Trainee</p>
+          <p class="entry-date">
+            Feb 2026 – Jul 2026<br>
+            Warsaw, Poland
+          </p>
+        </div>
+        <ul class="bullets">
+          <li><strong>Snowflake data warehouse:</strong> Built a medallion architecture warehouse using stored procedures and streams orchestrated by Airflow. Added audit logging, time-travel queries, a secure view with row-level security, and a Power BI dashboard.</li>
+          <li><strong>Python &amp; SQL data loader:</strong> Designed a relational schema for 1,000 rooms and 10,000 students and built a command-line loader in Python with raw SQL. Wrote analytical queries, proposed indexes to optimize them, and set up Docker and GitHub Actions CI.</li>
+          <li><strong>Airflow &amp; MongoDB pipeline:</strong> Built two DAGs: one waits for a file, handles empty files and cleans the data with Pandas; the second is triggered by the first through a Dataset and loads the results into MongoDB. Wrote aggregation queries for analysis.</li>
+        </ul>
+      </section>
+
+      <section class="inner-section" id="volunteering" aria-labelledby="volunteering-heading">
+        <h2 id="volunteering-heading">Volunteering</h2>
+        <div class="photo-row">
+          <div>
+            <div class="entry">
+              <img class="entry-logo emblem" src="assets/wawtech-logo.png" loading="lazy" width="288" height="288" alt="">
+              <h3>WAWTech 2026</h3>
+              <p class="entry-strong">Volunteer</p>
+              <p>An international tech conference by DOU</p>
+              <p class="entry-date">
+                Nov 2026<br>
+                Warsaw, Poland
+              </p>
+            </div>
+            <ul class="bullets">
+              <li>Helped prepare tickets and welcome packages.</li>
+              <li>Helped the team check in 3,000+ attendees, issue badges and guide them around the venue.</li>
+              <li>Helped with badge verification and logistics.</li>
+            </ul>
+          </div>
+          <img class="photo" src="assets/wawtech-2026.jpg" loading="lazy" width="800" height="1000" alt="Shehab at WAWTech 2026, smiling and holding up a volunteer badge">
+        </div>
+      </section>
+
+      <section class="inner-section" id="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading">Projects</h2>
+        <!-- To swap a project, edit one article. Its name appears in the heading and in the link's aria-label. -->
+        <div class="projects">
+          <article class="card">
+            <h3>School Management Database System</h3>
+            <ul class="bullets">
+              <li>A 12-table relational schema.</li>
+              <li>Implemented in Oracle and SQL Server.</li>
+              <li>Stored procedures, triggers and analytical queries.</li>
+            </ul>
+            <a class="button-link" href="https://github.com/shehabeldin-mohamed/school-management-database-system" target="_blank" rel="noopener" aria-label="GitHub: School Management Database System">
+              GitHub
+              <svg aria-hidden="true"><use href="assets/icons.svg#new-tab"/></svg>
+            </a>
+            <ul class="technologies">
+              <li>PL/SQL</li>
+              <li>T-SQL</li>
+              <li>Vertabelo</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>InnPoint</h3>
+            <ul class="bullets">
+              <li>A desktop hotel management system.</li>
+              <li>Role-based dashboards for reservations, check-in and check-out.</li>
+            </ul>
+            <a class="button-link" href="https://github.com/shehabeldin-mohamed/InnPoint" target="_blank" rel="noopener" aria-label="GitHub: InnPoint">
+              GitHub
+              <svg aria-hidden="true"><use href="assets/icons.svg#new-tab"/></svg>
+            </a>
+            <ul class="technologies">
+              <li>Java</li>
+              <li>Swing</li>
+              <li>Hibernate</li>
+              <li>H2</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Database Management System in C++</h3>
+            <ul class="bullets">
+              <li>An application for creating, modifying and querying databases with SQL-like commands.</li>
+              <li>Data type validation.</li>
+              <li>Saving and loading tables from text files.</li>
+            </ul>
+            <a class="button-link" href="https://github.com/shehabeldin-mohamed/database-management-system-in-cpp" target="_blank" rel="noopener" aria-label="GitHub: Database Management System in C++">
+              GitHub
+              <svg aria-hidden="true"><use href="assets/icons.svg#new-tab"/></svg>
+            </a>
+            <ul class="technologies">
+              <li>C++</li>
+              <li>CMake</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Puszka Pandory Recreation</h3>
+            <ul class="bullets">
+              <li>A simplified recreation of a classic Polish text adventure, played with English commands.</li>
+              <li>A 15x15 map with six types of terrain, an inventory and item-based puzzles.</li>
+              <li>Changes to the world, such as dug holes, last until the game restarts.</li>
+            </ul>
+            <a class="button-link" href="https://github.com/shehabeldin-mohamed/puszka-pandory-recreation" target="_blank" rel="noopener" aria-label="GitHub: Puszka Pandory Recreation">
+              GitHub
+              <svg aria-hidden="true"><use href="assets/icons.svg#new-tab"/></svg>
+            </a>
+            <ul class="technologies">
+              <li>SWI-Prolog</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Spring Code Formatter</h3>
+            <ul class="bullets">
+              <li>A web application that formats Java code with google-java-format and reports syntax errors.</li>
+              <li>Saves code under a unique ID for 10 seconds to 90 days, then deletes it.</li>
+            </ul>
+            <a class="button-link" href="https://github.com/shehabeldin-mohamed/spring-code-formatter" target="_blank" rel="noopener" aria-label="GitHub: Spring Code Formatter">
+              GitHub
+              <svg aria-hidden="true"><use href="assets/icons.svg#new-tab"/></svg>
+            </a>
+            <ul class="technologies">
+              <li>Java</li>
+              <li>Spring Boot</li>
+              <li>Thymeleaf</li>
+              <li>Gradle</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Spring Multilingual Personal Data Generator</h3>
+            <ul class="bullets">
+              <li>A web application that generates realistic personal data in 10 languages.</li>
+              <li>Optional fields, such as address, job and email.</li>
+              <li>Column headings translated into the selected language.</li>
+            </ul>
+            <a class="button-link" href="https://github.com/shehabeldin-mohamed/spring-multilingual-personal-data-generator" target="_blank" rel="noopener" aria-label="GitHub: Spring Multilingual Personal Data Generator">
+              GitHub
+              <svg aria-hidden="true"><use href="assets/icons.svg#new-tab"/></svg>
+            </a>
+            <ul class="technologies">
+              <li>Java</li>
+              <li>Spring Boot</li>
+              <li>Thymeleaf</li>
+              <li>Datafaker</li>
+              <li>Gradle</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="inner-section" id="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Skills</h2>
+        <div class="skills">
+          <article class="card">
+            <h3>Languages &amp; Databases</h3>
+            <ul>
+              <li><img class="skill-logo" src="assets/logos/python.svg" loading="lazy" width="48" height="48" alt=""><span>Python</span></li>
+              <li><svg class="skill-logo line-icon" aria-hidden="true"><use href="assets/icons.svg#data"/></svg><span>SQL</span></li>
+              <li><img class="skill-logo" src="assets/logos/java.svg" loading="lazy" width="48" height="48" alt=""><span>Java</span></li>
+              <li><img class="skill-logo" src="assets/logos/postgresql.svg" loading="lazy" width="48" height="48" alt=""><span>PostgreSQL</span></li>
+              <li><img class="skill-logo" src="assets/logos/mysql.svg" loading="lazy" width="48" height="48" alt=""><span>MySQL</span></li>
+              <li><img class="skill-logo" src="assets/logos/sql-server.svg" loading="lazy" width="48" height="48" alt=""><span>SQL Server</span></li>
+              <li><img class="skill-logo" src="assets/logos/oracle.svg" loading="lazy" width="48" height="48" alt=""><span>Oracle</span></li>
+              <li><img class="skill-logo" src="assets/logos/mongodb.svg" loading="lazy" width="48" height="48" alt=""><span>MongoDB</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Data &amp; Orchestration</h3>
+            <ul>
+              <li><img class="skill-logo" src="assets/logos/airflow.svg" loading="lazy" width="48" height="48" alt=""><span>Airflow</span></li>
+              <li><img class="skill-logo" src="assets/logos/snowflake.svg" loading="lazy" width="48" height="48" alt=""><span>Snowflake</span></li>
+              <li><img class="skill-logo" src="assets/logos/pandas.svg" loading="lazy" width="48" height="48" alt=""><span>Pandas</span></li>
+              <li><img class="skill-logo" src="assets/logos/numpy.svg" loading="lazy" width="48" height="48" alt=""><span>NumPy</span></li>
+              <li><img class="skill-logo" src="assets/logos/power-bi.svg" loading="lazy" width="48" height="48" alt=""><span>Power BI</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Tools &amp; Technologies</h3>
+            <ul>
+              <li><img class="skill-logo" src="assets/logos/docker.svg" loading="lazy" width="48" height="48" alt=""><span>Docker</span></li>
+              <li><img class="skill-logo" src="assets/logos/git.svg" loading="lazy" width="48" height="48" alt=""><span>Git</span></li>
+              <li><img class="skill-logo" src="assets/logos/github-actions.svg" loading="lazy" width="48" height="48" alt=""><span>GitHub Actions</span></li>
+              <li><img class="skill-logo" src="assets/logos/spring-boot.svg" loading="lazy" width="48" height="48" alt=""><span>Spring Boot</span></li>
+              <li><img class="skill-logo" src="assets/logos/hibernate.svg" loading="lazy" width="48" height="48" alt=""><span>Hibernate</span></li>
+              <li><img class="skill-logo" src="assets/logos/pytest.svg" loading="lazy" width="48" height="48" alt=""><span>pytest</span></li>
+              <li><img class="skill-logo" src="assets/logos/junit.svg" loading="lazy" width="48" height="48" alt=""><span>JUnit</span></li>
+              <li><img class="skill-logo" src="assets/logos/jira.svg" loading="lazy" width="48" height="48" alt=""><span>Jira</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Currently Learning</h3>
+            <ul>
+              <li><img class="skill-logo" src="assets/logos/fastapi.svg" loading="lazy" width="48" height="48" alt=""><span>FastAPI</span></li>
+              <li><img class="skill-logo" src="assets/logos/langgraph.svg" loading="lazy" width="48" height="48" alt=""><span>LangGraph</span></li>
+              <li><svg class="skill-logo line-icon" aria-hidden="true"><use href="assets/icons.svg#retrieval"/></svg><span>RAG</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <h3>Spoken languages</h3>
+        <ul class="spoken-languages">
+          <li><strong>Arabic</strong> (native)</li>
+          <li><strong>English</strong> (C1)</li>
+          <li><strong>Polish</strong> (A1)</li>
+        </ul>
+      </section>
+
+      <section class="inner-section" id="resume" aria-labelledby="resume-heading">
+        <h2 id="resume-heading">Resume</h2>
+        <div class="resume-links">
+          <a class="button-link" href="https://drive.google.com/file/d/1XdgIkfx8LPdkZXbvA8TgZ5iMWJgbxfRK/view?usp=sharing" target="_blank" rel="noopener">
+            Open in Google Drive
+            <svg aria-hidden="true"><use href="assets/icons.svg#new-tab"/></svg>
+          </a>
+          <a class="button-link" href="https://drive.google.com/uc?export=download&amp;id=1XdgIkfx8LPdkZXbvA8TgZ5iMWJgbxfRK">
+            Download
+            <svg aria-hidden="true"><use href="assets/icons.svg#download"/></svg>
+          </a>
+        </div>
+        <!-- Lazy, so that nothing is requested from Google until this Section opens. -->
+        <iframe class="resume-preview" src="https://drive.google.com/file/d/1XdgIkfx8LPdkZXbvA8TgZ5iMWJgbxfRK/preview" loading="lazy" title="Resume preview"></iframe>
+      </section>
+
+      <section class="inner-section" id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <div class="contact-cards">
+          <article class="card">
+            <svg class="line-icon" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>
+            <h3>Address</h3>
+            <p>Warsaw, Poland</p>
+          </article>
+          <article class="card">
+            <svg class="line-icon" aria-hidden="true"><use href="assets/icons.svg#share"/></svg>
+            <h3>Social Profiles</h3>
+            <ul class="logos">
+              <li>
+                <a href="https://www.linkedin.com/in/shehabeldin-mohamed/" aria-label="LinkedIn">
+                  <svg aria-hidden="true"><use href="assets/icons.svg#linkedin"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/shehabeldin-mohamed" aria-label="GitHub">
+                  <svg aria-hidden="true"><use href="assets/icons.svg#github"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:shehabkh249@gmail.com" aria-label="Email (Google)">
+                  <svg aria-hidden="true"><use href="assets/icons.svg#google"/></svg>
+                </a>
+              </li>
+            </ul>
+          </article>
+          <article class="card">
+            <svg class="line-icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>
+            <h3>Email</h3>
+            <p><a href="mailto:shehabkh249@gmail.com">shehabkh249@gmail.com</a></p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

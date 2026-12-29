@@ -1,0 +1,864 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* Every colour is defined here, so a theme only has to replace these values. */
+:root {
+  color-scheme: dark;
+  --background: #0a0c0b;
+  --text: #eceee9;
+  --muted: #a5ada7;
+  --line: #333a35;
+  --accent: #4cc38a;
+  --cursor: #f5b031;
+
+  --gutter: clamp(1.5rem, 8vw, 9rem);
+  /* On wide screens the content is a centred 70rem column. */
+  --side: max(var(--gutter), (100% - 70rem) / 2);
+  --button-size: 2.75rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f8f8f4;
+  --text: #000;
+  --muted: #535a55;
+  --line: #c9cec9;
+  --accent: #12804f;
+  --cursor: #b87400;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/*
+ * The URL fragment picks the Section: the browser marks the matching element as
+ * :target. With no match, Home shows. The rules below lay out Home, where the
+ * name, animated line, menu and logos form one centred column. Rules starting
+ * with body:has(.inner-section:target) then rearrange the page for other Sections.
+ */
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 2rem var(--side);
+  background: var(--background);
+  color: var(--text);
+  font: 400 1.125rem/1.6 "Schibsted Grotesk", system-ui, sans-serif;
+}
+
+.site-header,
+main,
+#home {
+  display: contents;
+}
+
+.inner-section {
+  display: none;
+  /* Larger than the header, so opening a Section starts at the top of the page. */
+  scroll-margin-top: 100vh;
+}
+
+.inner-section:target {
+  display: block;
+}
+
+.inner-section h2 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.inner-section h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+/* Lines stay short enough to read comfortably on wide screens. */
+.entry,
+.bullets {
+  max-width: 48rem;
+}
+
+.inner-section h2 + * {
+  margin-top: 2rem;
+}
+
+.inner-section > * + h3 {
+  margin-top: 3rem;
+}
+
+/* A photo beside text. On phones they stack, in the order of the HTML. */
+.photo-row {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.photo-row,
+.interests {
+  max-width: 60rem;
+}
+
+.photo-row > div {
+  flex: 1;
+}
+
+.photo {
+  flex: none;
+  width: 17rem;
+  height: auto;
+  align-self: flex-start;
+  border-radius: 0.5rem;
+}
+
+.about-text p {
+  font-size: 1.25rem;
+}
+
+.facts,
+.spoken-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+}
+
+.facts {
+  margin-top: 1.5rem;
+}
+
+.facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.facts strong,
+.spoken-languages strong {
+  font-weight: 600;
+}
+
+.facts a:hover {
+  color: var(--accent);
+}
+
+.interests {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.interests li {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1.125rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.line-icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.interests .line-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+/* A heading or strong line, details, and often a date, which goes to the right of the rest. */
+.entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 2rem;
+}
+
+.entry > * {
+  grid-column: 1;
+}
+
+.entry > .entry-date {
+  grid-column: 2;
+  /* Two rows, so that a second line does not push the details down. */
+  grid-row: 1 / span 2;
+  text-align: end;
+}
+
+.entry > .entry-wide {
+  grid-column: 1 / -1;
+}
+
+/* Wide enough for the university's name to stay on one line beside the date. */
+#education .entry {
+  max-width: 60rem;
+}
+
+.entry > h3,
+.entry > .entry-strong,
+.entry > .entry-date {
+  align-self: baseline;
+}
+
+.entry p {
+  color: var(--muted);
+}
+
+.entry .entry-strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* A logo sits to the left, level with the first line. */
+.entry:has(.entry-logo) {
+  --logo-size: 2.5rem;
+  position: relative;
+  padding-left: calc(var(--logo-size) + 1rem);
+}
+
+/* Larger beside a university or an employer than in a list. */
+div.entry:has(.entry-logo) {
+  --logo-size: 4.5rem;
+}
+
+.entry > .entry-logo {
+  /* Placed against the whole entry, not the first column. */
+  grid-column: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  margin-top: 0.375rem;
+  padding: calc(var(--logo-size) / 5);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+/* A logo that needs no tile, because it is round or has its own background. */
+.entry > .emblem {
+  padding: 0;
+  border: 0;
+}
+
+.external-link,
+.button-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--accent);
+}
+
+.external-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.external-link svg,
+.button-link svg {
+  width: 1em;
+  height: 1em;
+}
+
+.button-link {
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  font-weight: 600;
+}
+
+.button-link:hover {
+  border-color: var(--accent);
+}
+
+.card {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+
+/* Tall enough for more bullet points. The link and technologies stay at the bottom. */
+.projects .card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  min-height: 27rem;
+}
+
+.projects .bullets {
+  flex: 1;
+  margin-top: 0;
+  color: var(--muted);
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.technologies li {
+  padding: 0.125rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: 1rem;
+}
+
+.skills ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+  gap: 1.5rem 0.5rem;
+}
+
+.skills li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.skill-logo {
+  width: 3rem;
+  height: 3rem;
+  object-fit: contain;
+}
+
+/* Official colours too dark for the dark background are lightened there. */
+:root:not([data-theme="light"]) .skill-logo[src$="/mysql.svg"] {
+  content: url("logos/mysql-dark.svg");
+}
+
+:root:not([data-theme="light"]) .skill-logo[src$="/pandas.svg"] {
+  content: url("logos/pandas-dark.svg");
+}
+
+:root:not([data-theme="light"]) .skill-logo[src$="/langgraph.svg"] {
+  content: url("logos/langgraph-dark.svg");
+}
+
+.resume-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Shorter than the screen, so that a phone can still scroll the page beside it. */
+.resume-preview {
+  display: block;
+  width: 100%;
+  max-width: 60rem;
+  height: 75vh;
+  height: 75svh;
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.contact-cards {
+  display: grid;
+  /* Wide enough for the email address to stay on one line. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  gap: 1rem;
+}
+
+/* An icon to the left of the heading and the details. */
+.contact-cards .card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: start;
+  align-items: center;
+  column-gap: 1rem;
+}
+
+.contact-cards .card > .line-icon {
+  width: 3rem;
+  height: 3rem;
+  padding: 0.75rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.contact-cards .card > :last-child {
+  grid-column: 2;
+  margin-top: 0.5rem;
+}
+
+/* Not centred on phones, unlike on Home. */
+.contact-cards .logos {
+  justify-content: flex-start;
+}
+
+.contact-cards a:hover {
+  color: var(--accent);
+}
+
+li.entry {
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+li.entry > .entry-logo {
+  top: 1rem;
+}
+
+.inner-section h3 + ul,
+.entry + ul {
+  margin-top: 1.25rem;
+}
+
+.bullets {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.bullets li + li {
+  margin-top: 0.5rem;
+}
+
+.bullets strong {
+  font-weight: 600;
+}
+
+.bullets ::marker {
+  color: var(--accent);
+}
+
+.name {
+  order: 1;
+  margin-left: -0.04em;
+  font-size: clamp(2.5rem, 4.4vw, 3.5rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.menu {
+  order: 3;
+  font-size: clamp(1.125rem, 1.72vw, 1.375rem);
+  margin-top: clamp(1rem, 3vh, 1.75rem);
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem clamp(1.25rem, 2.4vw, 2.25rem);
+}
+
+/* The line under an item is a background, so that it can grow from its start. */
+.menu a {
+  display: block;
+  width: fit-content;
+  padding: 0.5rem 0;
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat;
+  background-position: 0 calc(100% - 0.375rem);
+  background-size: 0% 2px;
+  transition: background-size 0.3s ease-out;
+}
+
+.menu a:hover,
+.menu a[aria-current] {
+  background-size: 100% 2px;
+  color: var(--accent);
+}
+
+.theme-button,
+.menu-button {
+  place-items: center;
+  position: absolute;
+  z-index: 2;
+  width: var(--button-size);
+  height: var(--button-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.theme-button {
+  --icon-size: 1.375rem;
+  display: grid;
+  top: 1.375rem;
+  /* The icon, not the larger area around it, lines up with the content. */
+  right: calc(var(--side) - (var(--button-size) - var(--icon-size)) / 2);
+}
+
+.theme-button:hover {
+  color: var(--accent);
+}
+
+.menu-button {
+  display: none;
+}
+
+.theme-button svg,
+.menu-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+
+.theme-button svg {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* The icon shows the theme that the button switches to. */
+:root[data-theme="light"] .icon-sun,
+:root:not([data-theme="light"]) .icon-moon {
+  display: none;
+}
+
+.tagline {
+  order: 2;
+  margin-top: clamp(0.875rem, 2.2vh, 1.25rem);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  line-height: 1.4;
+}
+
+.highlight {
+  color: var(--accent);
+  text-decoration: underline 2px;
+  text-underline-offset: 0.22em;
+}
+
+.animated-line::after {
+  content: "";
+  display: inline-block;
+  width: 0.08em;
+  height: 1.05em;
+  margin-left: 0.12em;
+  background: var(--cursor);
+  vertical-align: -0.16em;
+}
+
+/* One blink. It must fit inside HOLD_MS in site.js, before deleting starts. */
+.animated-line.is-complete::after {
+  animation: cursor-hidden 0.5s 0.6s;
+}
+
+@keyframes cursor-hidden {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.logos {
+  order: 4;
+  display: flex;
+  gap: 0.625rem;
+  margin-top: clamp(1rem, 3vh, 1.75rem);
+}
+
+.logos a {
+  display: grid;
+  place-items: center;
+  width: 2.875rem;
+  height: 2.875rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.logos a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.logos svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+body:has(.inner-section:target) {
+  display: block;
+  padding-block: 1.5rem 4rem;
+}
+
+body:has(.inner-section:target) #home {
+  display: none;
+}
+
+body:has(.inner-section:target) main {
+  display: block;
+  margin-top: clamp(3rem, 10vh, 6rem);
+}
+
+body:has(.inner-section:target) .site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  /* Room for the theme button. */
+  padding-right: calc(var(--button-size) + 0.5rem);
+}
+
+body:has(.inner-section:target) .name {
+  margin-left: 0;
+  text-align: start;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+}
+
+body:has(.inner-section:target) .menu {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+body:has(.inner-section:target) .menu ul {
+  gap: 0 clamp(1rem, 1.6vw, 1.25rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-line::after {
+    display: none;
+  }
+
+  .menu a {
+    transition: none;
+  }
+}
+
+/*
+ * Phones: narrow screens, and touch screens too short to be a tablet. Home is
+ * centred, and in every Section the menu fills the screen when its button,
+ * always at the top right, is pressed.
+ */
+@media (max-width: 47.99rem), (max-height: 30rem) and (pointer: coarse) {
+  /* Small enough for the name to stay on one line at 320px. */
+  .name {
+    margin-left: 0;
+    text-align: center;
+    font-size: min(7.8vw, 3.25rem);
+  }
+
+  /* Small enough for the longest phrase to stay on one line at 320px. */
+  .tagline {
+    margin-top: 1.625rem;
+    text-align: center;
+    font-size: clamp(0.9375rem, 4.5vw, 1.0625rem);
+  }
+
+  .logos {
+    justify-content: center;
+  }
+
+  .photo-row {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .photo {
+    width: min(100%, 17rem);
+  }
+
+  .interests {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+
+  .interests li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 1rem;
+  }
+
+  .projects .card {
+    min-height: 0;
+  }
+
+  /* The shape of a page, so that no empty space is left below the Resume. */
+  .resume-preview {
+    height: auto;
+    max-height: 75vh;
+    max-height: 75svh;
+    aspect-ratio: 3 / 4;
+  }
+
+  /* The details go under the icon, where the email address has room. */
+  .contact-cards .card > :last-child {
+    grid-column: 1 / -1;
+    margin-top: 1rem;
+  }
+
+  /* The date goes under the rest. */
+  .entry {
+    display: block;
+  }
+
+  .entry > .entry-date {
+    text-align: start;
+  }
+
+  div.entry:has(.entry-logo) {
+    --logo-size: 3.5rem;
+  }
+
+  .menu-button {
+    display: grid;
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .theme-button {
+    top: 0.5rem;
+    right: calc(0.5rem + var(--button-size));
+  }
+
+  .menu-button svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    stroke-width: 2.5;
+  }
+
+  .menu-button[aria-expanded="false"] .icon-close,
+  .menu-button[aria-expanded="true"] .icon-open {
+    display: none;
+  }
+
+  .menu {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    margin: 0;
+    padding: 5rem var(--gutter) 2rem;
+    overflow-y: auto;
+    background: var(--background);
+  }
+
+  .menu-button[aria-expanded="true"] + .menu {
+    display: block;
+  }
+
+  .menu ul {
+    display: block;
+  }
+
+  .menu a {
+    font-size: 1.375rem;
+  }
+
+  /* The whole row can be tapped, although the line is only as wide as the word. */
+  .menu li {
+    position: relative;
+  }
+
+  .menu a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Behind the open menu, nothing scrolls or takes keyboard focus. */
+  body:has(.menu-button[aria-expanded="true"]) {
+    overflow: hidden;
+  }
+
+  body:has(.menu-button[aria-expanded="true"]) :is(.name, main) {
+    visibility: hidden;
+  }
+
+  /* Together these centre the name on the two buttons. */
+  body:has(.inner-section:target) {
+    padding-top: 0.75rem;
+  }
+
+  body:has(.inner-section:target) .site-header {
+    min-height: 2.25rem;
+    padding-right: 0;
+  }
+
+  /* Small enough to stay on one line beside the two buttons at 320px. */
+  body:has(.inner-section:target) .name {
+    font-size: min(5.6vw, 1.375rem);
+  }
+}
+
+/* Without JavaScript neither button can work, so the menu stays open. */
+@media (scripting: none) {
+  .theme-button,
+  .menu-button {
+    display: none;
+  }
+
+  .menu {
+    display: block;
+    position: static;
+    padding: 0;
+  }
+}
