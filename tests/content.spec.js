@@ -1,17 +1,10 @@
 import { test, expect } from '@playwright/test';
-import { linkTo } from './sections.js';
+import { linkTo, expectNewTabLink } from './sections.js';
 
 /** Opens a Section from its own link and returns it. */
 async function openSection(page, name) {
   await page.goto(linkTo(name));
   return page.getByRole('region', { name, exact: true });
-}
-
-/** Asserts that a link is on screen and opens the address in a new tab. */
-async function expectNewTabLink(link, url) {
-  await expect(link).toBeVisible();
-  await expect(link).toHaveAttribute('href', url);
-  await expect(link).toHaveAttribute('target', '_blank');
 }
 
 // Each Section's whole text is compared, so nothing can be missing, misplaced or added.
@@ -258,3 +251,22 @@ for (const [category, names] of Object.entries(SKILLS)) {
     }
   });
 }
+
+test('Contact shows three cards: address, social profiles and email', async ({ page }) => {
+  const contact = await openSection(page, 'Contact');
+  await expect(contact.getByRole('article')).toHaveText([
+    'Address Warsaw, Poland',
+    'Social Profiles',
+    'Email shehabkh249@gmail.com',
+  ]);
+  for (const [name, url] of [
+    ['LinkedIn', 'https://www.linkedin.com/in/shehabeldin-mohamed/'],
+    ['GitHub', 'https://github.com/shehabeldin-mohamed'],
+    ['Email (Google)', 'mailto:shehabkh249@gmail.com'],
+    ['shehabkh249@gmail.com', 'mailto:shehabkh249@gmail.com'],
+  ]) {
+    const link = contact.getByRole('link', { name, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', url);
+  }
+});

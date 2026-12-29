@@ -31,3 +31,10 @@ export async function expectOnly(page, name) {
     else await expect(heading).toBeHidden();
   }
 }
+
+/** Asserts that a link is on screen and opens the address in a new tab. */
+export async function expectNewTabLink(link, url) {
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', url);
+  await expect(link).toHaveAttribute('target', '_blank');
+}

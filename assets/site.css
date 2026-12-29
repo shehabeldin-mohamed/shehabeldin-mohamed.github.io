@@ -284,7 +284,8 @@ div.entry:has(.entry-logo) {
   border: 0;
 }
 
-.external-link {
+.external-link,
+.button-link {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
@@ -296,9 +297,21 @@ div.entry:has(.entry-logo) {
   text-underline-offset: 0.22em;
 }
 
-.external-link svg {
+.external-link svg,
+.button-link svg {
   width: 1em;
   height: 1em;
+}
+
+.button-link {
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  font-weight: 600;
+}
+
+.button-link:hover {
+  border-color: var(--accent);
 }
 
 .card {
@@ -326,18 +339,6 @@ div.entry:has(.entry-logo) {
   flex: 1;
   margin-top: 0;
   color: var(--muted);
-}
-
-.projects .external-link {
-  padding: 0.25rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 2rem;
-  font-weight: 600;
-}
-
-.projects .external-link:hover {
-  border-color: var(--accent);
-  text-decoration: none;
 }
 
 .technologies {
@@ -394,6 +395,46 @@ div.entry:has(.entry-logo) {
 
 :root:not([data-theme="light"]) .skill-logo[src$="/langgraph.svg"] {
   content: url("logos/langgraph-dark.svg");
+}
+
+.resume-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Shorter than the screen, so that a phone can still scroll the page beside it. */
+.resume-preview {
+  display: block;
+  width: 100%;
+  max-width: 60rem;
+  height: 75vh;
+  height: 75svh;
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+
+.contact-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+
+.contact-cards p {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  /* The email address may break on the narrowest phones. */
+  overflow-wrap: anywhere;
+}
+
+/* Not centred on phones, unlike on Home. */
+.contact-cards .logos {
+  justify-content: flex-start;
+}
+
+.contact-cards a:hover {
+  color: var(--accent);
 }
 
 li.entry {

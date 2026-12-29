@@ -5,7 +5,11 @@ const baseURL = 'http://localhost:4173';
 export default defineConfig({
   testDir: 'tests',
   fullyParallel: true,
-  use: { baseURL },
+  use: {
+    baseURL,
+    // The browser can reach only this site, so no test depends on Google Drive.
+    launchOptions: { args: ['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost'] },
+  },
   webServer: {
     command: 'node tests/serve.js',
     url: baseURL,
