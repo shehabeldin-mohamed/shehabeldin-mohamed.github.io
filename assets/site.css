@@ -725,6 +725,14 @@ body:has(.inner-section:target) .menu ul {
     min-height: 0;
   }
 
+  /* The shape of a page, so that no empty space is left below the Resume. */
+  .resume-preview {
+    height: auto;
+    max-height: 75vh;
+    max-height: 75svh;
+    aspect-ratio: 3 / 4;
+  }
+
   /* The date goes under the rest. */
   .entry {
     display: block;

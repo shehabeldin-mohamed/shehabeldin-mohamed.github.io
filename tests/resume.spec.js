@@ -31,3 +31,15 @@ test('the Resume opens in Google Drive and downloads, even if the preview does n
   await expect(download).toBeInViewport();
   await expect(download).toHaveAttribute('href', DOWNLOAD);
 });
+
+test('on phones, the preview is about the shape of a page, without empty space below it', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phones only');
+  for (const width of [320, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(linkTo('Resume'));
+    const preview = await page.getByTitle('Resume preview').boundingBox();
+    // An A4 page is 1.41 times as tall as it is wide, and Google adds space at its sides.
+    expect(preview.height / preview.width, `at ${width}px`).toBeGreaterThan(1.25);
+    expect(preview.height / preview.width, `at ${width}px`).toBeLessThan(1.42);
+  }
+});
