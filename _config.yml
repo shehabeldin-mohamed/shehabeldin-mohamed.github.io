@@ -1,14 +1,3 @@
-# GitHub Pages publishes this repository with Jekyll. Everything listed here
-# stays off the live site. Files starting with "." or "_" are never published.
+# GitHub Pages publishes this repository. Files listed here stay off the live site.
 exclude:
-  - CLAUDE.md
-  - GLOSSARY.md
   - README.md
-  - docs
-  - tests
-  - node_modules
-  - package.json
-  - package-lock.json
-  - playwright.config.js
-  - playwright-report
-  - test-results
