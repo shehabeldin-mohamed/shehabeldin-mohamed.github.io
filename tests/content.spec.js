@@ -270,3 +270,19 @@ test('Contact shows three cards: address, social profiles and email', async ({ p
     await expect(link).toHaveAttribute('href', url);
   }
 });
+
+test('each Contact card has an icon, and the email stays on one line', async ({ page }) => {
+  for (const width of [page.viewportSize().width, 1024, 768, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    const contact = await openSection(page, 'Contact');
+    await page.evaluate(() => document.fonts.ready);
+    for (const card of await contact.getByRole('article').all()) {
+      const icon = card.locator('> svg[aria-hidden="true"]');
+      await expect(icon).toBeVisible();
+      // A missing icon would draw nothing.
+      await expect.poll(() => icon.evaluate((element) => element.getBBox().width)).toBeGreaterThan(0);
+    }
+    const email = contact.getByRole('link', { name: 'shehabkh249@gmail.com' });
+    expect(await email.evaluate((link) => link.getClientRects().length), `lines at ${width}px`).toBe(1);
+  }
+});
