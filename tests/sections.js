@@ -38,3 +38,12 @@ export async function expectNewTabLink(link, url) {
   await expect(link).toHaveAttribute('href', url);
   await expect(link).toHaveAttribute('target', '_blank');
 }
+
+/** Returns a list that fills with the address of every request to another site. */
+export function recordThirdPartyRequests(page, baseURL) {
+  const urls = [];
+  page.on('request', (request) => {
+    if (!request.url().startsWith(baseURL)) urls.push(request.url());
+  });
+  return urls;
+}

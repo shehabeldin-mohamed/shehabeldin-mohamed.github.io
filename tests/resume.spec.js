@@ -1,21 +1,19 @@
 import { test, expect } from '@playwright/test';
-import { linkTo, choose, expectOnly, expectNewTabLink } from './sections.js';
+import { SECTION_NAMES, linkTo, choose, expectOnly, expectNewTabLink, recordThirdPartyRequests } from './sections.js';
 
 const PREVIEW = 'https://drive.google.com/file/d/1XdgIkfx8LPdkZXbvA8TgZ5iMWJgbxfRK/preview';
 const OPEN = 'https://drive.google.com/file/d/1XdgIkfx8LPdkZXbvA8TgZ5iMWJgbxfRK/view?usp=sharing';
 const DOWNLOAD = 'https://drive.google.com/uc?export=download&id=1XdgIkfx8LPdkZXbvA8TgZ5iMWJgbxfRK';
 
 test('the Resume preview is requested only when the Resume Section opens', async ({ page, baseURL }) => {
-  const thirdParty = [];
-  page.on('request', (request) => {
-    if (!request.url().startsWith(baseURL)) thirdParty.push(request.url());
-  });
+  const thirdParty = recordThirdPartyRequests(page, baseURL);
   await page.route(PREVIEW, (route) => route.fulfill({ contentType: 'text/html', body: '<p>The Resume</p>' }));
 
   await page.goto('/');
-  // Contact is beside Resume in the page, so it is the likeliest to load the preview early.
-  await choose(page, 'Contact');
-  await expectOnly(page, 'Contact');
+  for (const name of SECTION_NAMES.filter((other) => other !== 'Resume')) {
+    await choose(page, name);
+    await expectOnly(page, name);
+  }
   await page.waitForLoadState('networkidle');
   expect(thirdParty).toEqual([]);
 
