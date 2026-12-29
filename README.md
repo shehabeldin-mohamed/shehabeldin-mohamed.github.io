@@ -2,8 +2,6 @@
 
 My personal site: **[shehabeldin.dev](https://shehabeldin.dev/)**
 
-I'm a final-year Computer Science student in Warsaw, moving from data engineering into AI engineering. The site covers my education, experience, projects and skills, and has my resume and contact details.
-
 ## How it's built
 
 - Plain HTML, CSS and JavaScript, with no framework and no build step
