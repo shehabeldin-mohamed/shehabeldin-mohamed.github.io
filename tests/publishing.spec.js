@@ -9,7 +9,7 @@ const repositoryFiles = () => execFileSync('git', ['ls-files', '--cached', '--ot
 
 test('only the site itself is published', async ({ request }) => {
   const files = repositoryFiles();
-  expect(files).toContain('CLAUDE.md');
+  expect(files).toContain('README.md');
   const published = [];
   for (const file of files) {
     if ((await request.get(`/${file}`)).ok()) published.push(file);
