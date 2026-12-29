@@ -9,7 +9,7 @@ One of the nine named parts of the site: Home, About, Education, Experience, Vol
 _Avoid_: Page, tab
 
 **Resume**:
-The document written for recruiters that visitors can view and download from the Resume **Section**.
+The document written for recruiters that visitors can view and download from the Resume **Section**. It is hosted on the owner's Google Drive, not in this repository.
 _Avoid_: CV, README, LinkedIn PDF
 
 **LinkedIn Export**:
