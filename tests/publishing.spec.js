@@ -15,7 +15,12 @@ test('only the site itself is published', async ({ request }) => {
     if ((await request.get(`/${file}`)).ok()) published.push(file);
   }
   expect(published).toContain('index.html');
-  expect(published.filter((file) => file !== 'index.html' && !file.startsWith('assets/'))).toEqual([]);
+  // CNAME holds only the site's own domain, and GitHub Pages needs it.
+  expect(published.filter((file) => !['index.html', 'CNAME'].includes(file) && !file.startsWith('assets/'))).toEqual([]);
+});
+
+test('the site is set to the domain that the Resume links to', () => {
+  expect(readFileSync('CNAME', 'utf8').trim()).toBe('shehabeldin.dev');
 });
 
 test('loading the site makes no third-party requests, and nothing is missing', async ({ page, baseURL }) => {
