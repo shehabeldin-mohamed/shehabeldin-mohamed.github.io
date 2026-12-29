@@ -1,6 +1,6 @@
 # shehabeldin-mohamed.github.io
 
-The portfolio site of Shehabeldin Mohamed: plain HTML, CSS and JavaScript with no build step. GitHub Pages publishes the `main` branch as it is.
+The portfolio site of Shehabeldin Mohamed: plain HTML, CSS and JavaScript with no build step. GitHub Pages publishes the `main` branch as it is. The `CNAME` file sets its address, https://shehabeldin.dev/; do not delete it.
 
 ## Working on it
 
@@ -35,4 +35,4 @@ Do not upload it as a separate file or delete the old one: that creates a new li
 
 ## Keeping files off the live site
 
-GitHub Pages publishes every file in the repository unless `_config.yml` excludes it. When you add a file that visitors should not see, list it there. The tests fail if anything other than `index.html` and `assets/` would be published.
+GitHub Pages publishes every file in the repository unless `_config.yml` excludes it. When you add a file that visitors should not see, list it there. The tests fail if anything other than `index.html`, `CNAME` and `assets/` would be published.
